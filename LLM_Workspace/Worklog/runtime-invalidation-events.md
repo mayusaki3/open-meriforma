@@ -174,7 +174,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - Approved bounded request-ID history option B (2026-11-28): 66-I §20 and 66-J §21 updated. Monotonic allocation, bounded history and rejection boundary, no duplicate execution or same-session wrap, renew before exhaustion. Share sequence tracking storage where correctness permits. Sizing and exact retry/response behavior open. No implementation or test execution.
 
+- User approved general-purpose fault-oriented baseline and common power-on initialization option A (2026-11-29). Internal cryptographic authentication/signatures/key management and intentional compromise resistance are not mandatory; external communication security belongs at its boundary. Reassess independent persistent generation management, trusted witness and durable generation history for removal, only reconsider on a concrete unmet requirement. Common initialization covers power-on, hot plug, firmware update and abnormal restart; old grants invalidated, fresh session and reconciliation required, no automatic drive. Stale queued messages and session-ID reuse remain unresolved. Canonical Japanese communication policy updated; prior detailed design notes require reconciliation. Historical test evidence retained; no implementation or test execution.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Review group/broadcast authentication and remaining protocol details before implementation.
+2. Review suites 53–61 fault objectives against common initialization and session freshness; then review 62–65 and reconcile 66-I/J/K/L with the approved baseline.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
