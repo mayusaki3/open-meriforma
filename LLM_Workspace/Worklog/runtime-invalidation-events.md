@@ -178,6 +178,8 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - Approved random session IDs with bounded volatile recent-ID history (option A, 2026-11-30). Check active and recent IDs, regenerate on collision, deny session establishment after bounded attempts. User policy: information is forgotten at power-off unless the user specifies retention; runtime session/history/grants are not persisted. Canonical communication policy §16.3 updated. ID width, history capacity, retry limit, generation ownership, startup entropy and stale queued data handling remain open. Suites 53–60 test sources reviewed; 53 current-session replay/authorization objectives retained, 54–60 persistence-specific mechanisms are retirement candidates, 61 witness requirements subject to reassessment. Existing boot/session tests use supplied distinct identifiers, not actual random generation. Historical results retained; no code changes or tests run.
 
+- Approved Main-owned session ID generation and volatile recent-ID history (option A, 2026-11-30). Shared allocator for individual/group/broadcast sessions; Forma retains and checks current established session, no mandatory local RNG or retired-ID history. Canonical communication policy §16.3 updated. Establishment handshake and stale establishment messages after either peer restarts remain open. No implementation or test execution.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
 2. Review suites 53–61 fault objectives against common initialization and session freshness; then review 62–65 and reconcile 66-I/J/K/L with the approved baseline.
