@@ -180,7 +180,11 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - Approved Main-owned session ID generation and volatile recent-ID history (option A, 2026-11-30). Shared allocator for individual/group/broadcast sessions; Forma retains and checks current established session, no mandatory local RNG or retired-ID history. Canonical communication policy §16.3 updated. Establishment handshake and stale establishment messages after either peer restarts remain open. No implementation or test execution.
 
+- 2026-12-01: confirmed session-establishment reset as a consequence of existing approved policy. Discard old normal requests and mismatched establishment responses; duplicate current establishment request is idempotent. Use common reconciliation for delayed establishment inconsistencies, no dedicated generation ordering. Stale establishment plus stale authorization must not restore drive; concrete handshake and verification remain open. Canonical communication policy §16.3 updated.
+
+- 2026-12-01: reviewed suite 62–65 test sources, FormaGroupCommitGate and FormaCommandReceiver, and VALIDATION.md. Retain all-required-peer readiness, partial failure revocation, restart denial, local group authorization, stale-context rejection and fragment-time revocation. Replace persistent reservation/witness dependencies with current-session readiness and authorization; retain historical tests/results. Suites 53–61 persistence-specific requirements are retirement candidates under the approved baseline, contingent on replacement validation. Suite 65 optional legacy gate and synthetic metadata are limitations, not production guarantees. No implementation or test execution.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Review suites 53–61 fault objectives against common initialization and session freshness; then review 62–65 and reconcile 66-I/J/K/L with the approved baseline.
+2. Reconcile 66-I/J communication requirements and architecture with the approved baseline and completed 53–65 impact review; then reconcile 66-K/L hardware and MCU requirements. Define replacement verification before retiring persistence-specific requirements.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
