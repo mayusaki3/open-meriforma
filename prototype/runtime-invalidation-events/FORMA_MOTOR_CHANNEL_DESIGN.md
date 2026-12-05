@@ -33,14 +33,14 @@ Each Forma declares its own channel count and may combine:
 | inhibit_route | electrical stop path and its default-off behavior | independent external watchdog/latch path required |
 | stop_feedback | observable physical/electrical stop evidence | distinguish enable feedback from actual motor/joint state |
 | recovery_policy_ref | operator/service recovery rules | stop latch not cleared by reconnect |
-| descriptor_integrity | authenticated/verified configuration binding | reject invalid, mismatched or rollback-prone descriptors |
+| descriptor_integrity | validated configuration binding | reject invalid, incompatible or mismatched descriptors |
 
-**Resource accounting rule:** compute pin/timer/ADC/DMA/interrupt/memory budgets from each channel's actual capabilities; do not assume B uses zero MCU resources or A uses a fixed number of PWM channels. Validate collisions across all channels, CAN-FD, external watchdog and security pins.
+**Resource accounting rule:** compute pin/timer/ADC/DMA/interrupt/memory budgets from each channel's actual capabilities; do not assume B uses zero MCU resources or A uses a fixed number of PWM channels. Validate collisions across all channels, CAN-FD, external watchdog and other required pins.
 
 ## 3. Proposed initialization and runtime gates
-1. Start in drive-inhibited state; verify authenticated descriptor version, Forma identity and hardware compatibility.
+1. Start in drive-inhibited state; verify supported descriptor version, Forma identity and hardware compatibility.
 2. Reject duplicate channel IDs, impossible pin mux, missing required feedback, incompatible driver capability or resource overcommit; do not partially arm an invalid Forma.
-3. Require authenticated communication session and applicable normal-group or maintenance authorization.
+3. Require established communication session and applicable normal-group or maintenance authorization.
 4. For each operation, verify channel-specific limits, concurrency and fresh scoped grant; maintain continuous monitoring while active.
 5. For either A or B, any timeout, watchdog failure, driver fault or invalid safety evidence must trigger the appropriate local stop policy. If isolation cannot be proved, stop the Forma.
 6. Do not re-enable drives solely due to reconnect, firmware restart, descriptor reload or cleared protocol error.
@@ -130,11 +130,11 @@ Total proposed channel test IDs: 27; none implemented or executed.
 
 ## 9. Approved operator-declared BENCH environment command (2026-11-07)
 
-**Approved: Option A.** BENCH fixture/support status is declared by an operator through an authenticated, explicitly authorized command following the existing maintenance-command authorization model. A physical fixture-detection switch is **not mandatory**. The declaration is an operator assertion, not measured proof that the robot is securely retained.
+**Approved: Option A.** BENCH fixture/support status is declared by an operator through an explicitly authorized command following the existing maintenance-command authorization model. A physical fixture-detection switch is **not mandatory**. The declaration is an operator assertion, not measured proof that the robot is securely retained.
 
 Proposed command flow (details subject to later interface review):
 1. Operator physically checks fixture and hazard controls, then explicitly requests BENCH for the identified Forma or authorized group.
-2. Main routes an authenticated, scoped request. Each target Forma checks command source, current session, permission, replay protection, applicable maintenance policy and its own stop conditions.
+2. Main routes a validated, scoped request. Each target Forma checks command source, current session, permission, replay protection, applicable maintenance policy and its own stop conditions.
 3. On acceptance, Forma records BENCH as declared operating context, with issuer, target and audit event. This does **not** itself arm drives or clear a stop latch.
 4. Any motor command still requires separate existing operation authorization, valid channel capability, relevant safe-isolation evidence and K2 inhibit eligibility.
 5. Changing or revoking BENCH must never automatically restore previously disabled channels, clear grants or release a latched stop.
@@ -183,30 +183,30 @@ Total proposed channel test IDs: 36; none implemented or executed.
 
 ## 11. Approved communication-loss behavior for BENCH (2026-11-09)
 
-**Approved:** Loss or delay of communication alone does not revoke an already accepted BENCH declaration. The existing Forma-local communication watchdog and other safety/authorization gates independently restrict or inhibit motor drive. A confirmed end, revocation or expiry of the maintenance session invalidates BENCH. Forma restart also invalidates BENCH under Section 10.
+**Approved:** Loss or delay of communication alone does not revoke an already accepted BENCH declaration. The existing Forma-local communication watchdog and other safety/authorization gates independently restrict or inhibit motor drive. A confirmed end or revocation of the maintenance session invalidates BENCH. Forma restart also invalidates BENCH under Section 10.
 
 | Event | BENCH declaration | Motor operation |
 | --- | --- | --- |
 | Transient communication delay | Retained | Subject to independent deadlines and safety gates |
 | Communication watchdog timeout | Retained unless session termination is independently confirmed | Restricted/stopped by existing watchdog policy; no automatic rearm |
 | Communication restored, same session demonstrably valid | May remain declared | Fresh required authorization and safety checks before operation; no restoration of old grants |
-| Session expiry/revocation/confirmed end | Invalidated | Maintenance-dependent operations lose eligibility; follow approved stop policy |
+| Session revocation/confirmed end | Invalidated | Maintenance-dependent operations lose eligibility; follow approved stop policy |
 | Forma reboot | Invalidated | Default inhibited until explicitly authorized |
 
 **Fail-safe distinction:** BENCH declaration retention is context retention, not retention of permission to drive. No received command, heartbeat or recovered link may override K2 inhibit, a latched stop, or invalid operation grants. The system must not infer session validity solely from successful link reconnection.
 
-**Open interface details:** authoritative evidence of session termination or expiry, local session validity checking during network partitions, loss-of-link timeout values, propagation of revocation to disconnected Forma units, and safe handling of in-flight commands. Until resolved, do not claim that a disconnected unit can reliably learn a remote session revocation immediately.
+**Open interface details:** authoritative evidence of session termination, local session validity checking during network partitions, loss-of-link timeout values, propagation of revocation to disconnected Forma units, and safe handling of in-flight commands. Until resolved, do not claim that a disconnected unit can reliably learn a remote session revocation immediately.
 
 ### Proposed tests (not implemented)
 - 66-L-CH-037: communication timeout retains BENCH context while communication watchdog inhibits operation.
 - 66-L-CH-038: link recovery does not restore previous operation grants or automatically rearm.
-- 66-L-CH-039: authenticated confirmation of maintenance session expiry/revocation clears BENCH.
+- 66-L-CH-039: validated confirmation of maintenance session termination/revocation clears BENCH.
 - 66-L-CH-040: reconnect alone does not establish session validity.
 - 66-L-CH-041: session-end notification delayed by partition cannot be assumed delivered; drive remains constrained by independent watchdog.
 
 Total proposed channel test IDs: 41; none implemented or executed.
 
-**Decision recorded in Section 12:** Forma validates authenticated maintenance-session expiry locally even during communication loss; explicit authenticated revocation/end clears BENCH on receipt.
+**Decision recorded in Sections 12 and 18:** no mandatory maintenance lease; confirmed termination/revocation clears BENCH using common reconciliation.
 
 ## 12. Maintenance-session lease simplification decision (2026-11-23)
 
@@ -221,11 +221,11 @@ Total proposed channel test IDs: 41; none implemented or executed.
 
 **Preserved behavior:** Sections 9–11 BENCH declaration, scope and invalidation rules remain approved. Communication loss alone does not mean confirmed session termination; BENCH retention never permits continued motor drive after a watchdog stop. No reconnection auto-rearm. STOP latch and K2 hardware inhibit remain independent.
 
-**Security boundary still OPEN:** a locally held session ID/generation does not establish cryptographic identity, remote revocation receipt while disconnected, or authorization validity after reconnection. Define authenticated session establishment, epoch/replay protection, termination evidence, and fresh reauthorization in the communication/security architecture (66-I/J/K) before claiming production safety. Do not silently substitute a new lease design.
+**Session validity boundary still OPEN:** a locally held session ID does not prove remote revocation receipt or authorization validity after reconnection. Apply revised 66-I/J/K and common reconciliation; internal cryptographic authentication is not mandatory. Do not introduce a new lease.
 
 **Retired, not implemented:** proposed test IDs 66-L-CH-042 through 66-L-CH-069 belonged solely to the removed lease design. They are retired and must not be counted as active test proposals or reused. Historical decisions and test text remain in Git history. Active proposed test IDs are 66-L-CH-001–041 and 66-L-CH-070–072 (44 total); none implemented or executed.
 
-**Next approval gate:** determine minimal authenticated session/reconnection evidence in 66-I/J/K; do not introduce new lease requirements unless an independently demonstrated gap requires them.
+**Next gate:** verify session/reconnection evidence under revised 66-I/J/K; do not introduce new lease requirements unless an independently demonstrated gap requires them.
 
 ## 17. Approved common communication-loss safety behavior; lease simplification review (2026-11-23)
 
@@ -235,7 +235,7 @@ Total proposed channel test IDs: 41; none implemented or executed.
 - Communication recovery alone never automatically rearms or restarts motion. Existing operation authorization, capability checks, stop-latch recovery and K2 external inhibit remain mandatory.
 - Maintenance session controls maintenance permissions and BENCH declaration. It must not override the common watchdog, STOP latch or K2 hardware inhibit.
 - Session termination/remote revocation and link loss are distinct: a disconnected Forma may not immediately learn a remote revocation. This is an authorization-validity concern, not justification for duplicating motor-stop logic.
-- **Lease simplification approved in Section 12:** former Sections 12–16 were removed as mandatory 66-L requirements after checking the existing synthetic lifecycle. Authentication and disconnected revocation remain open in 66-I/J/K; a watchdog alone does not prove session validity after reconnection.
+- **Lease simplification approved in Section 12:** former Sections 12–16 were removed as mandatory 66-L requirements after checking the existing synthetic lifecycle. Session freshness and disconnected revocation remain open in 66-I/J/K; a watchdog alone does not prove session validity after reconnection.
 - Former lease test IDs 66-L-CH-042–069 are retired (never implemented); common-safety checks 66-L-CH-070–072 remain active proposals.
 
 ### Proposed review checks (not implemented)
@@ -247,7 +247,7 @@ Total proposed channel test IDs: 41; none implemented or executed.
 
 ## 18. Approved shared state reconciliation for maintenance (2026-11-24)
 
-Apply 66-I Section 8 and 66-J Section 9. Main owns maintenance-session validity; Forma queries Main through the common reconciliation mechanism when message continuity, reconnect, epoch, restart or state mismatch makes upper-owned state uncertain. Same confirmed session may retain BENCH; ended or replaced session clears old BENCH; Forma restart never restores old BENCH. Until confirmation, dependent operations are denied and affected grants invalidated. Local clearance, watchdog, STOP and K2 remain independent; reconciliation never automatically rearms. No separate lease.
+Apply 66-I Section 8 and 66-J Section 9. Main owns maintenance-session validity; Forma queries Main through the common reconciliation mechanism when message continuity, reconnect, session change, restart or state mismatch makes upper-owned state uncertain. Same confirmed session may retain BENCH; ended or replaced session clears old BENCH; Forma restart never restores old BENCH. Until confirmation, dependent operations are denied and affected grants invalidated. Local clearance, watchdog, STOP and K2 remain independent; reconciliation never automatically rearms. No separate lease.
 
 Common protocol tests belong to 66-I/J; existing 44 active 66-L proposals remain, with no implementation or execution. Exact wire protocol remains open.
 
