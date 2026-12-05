@@ -19,8 +19,8 @@ Baseline revision (2026-12-05): apply the approved [communication policy](../../
 | source_id, destination_forma_id | explicit routing/identity | validated against configured peer and routing scope |
 | session_id | identify current communication context | Main-generated random ID, active/recent volatile collision checks; no mandatory independent persistent boot epoch |
 | message_type | heartbeat, maintenance entry/exit, clearance, authorize/start/finish, stop, ack, fault | strict allowlist; mode-specific |
-| request_id | correlate one-shot request and response | unique per authenticated sender+logical destination+communication session, bounded history |
-| sequence | anti-replay/order | monotonic per authenticated sender + logical destination + session/epoch; rollover policy required (Section 9) |
+| request_id | correlate one-shot request and response | unique per validated sender+logical destination+communication session, bounded history |
+| sequence | anti-replay/order | monotonic per validated sender + logical destination + session; rollover policy required (Section 17) |
 | operation_id, scope | scoped authorization | target/mode/bounds; policy-specific additional constraints |
 | deadline / freshness | reject delayed commands | monotonic local receive clock; bounded skew assumptions |
 | authorization_reference | bind start to issued approval | binds Forma, session, clearance revision, operation and scope |
