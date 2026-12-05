@@ -186,7 +186,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-05: reconciled 66-I and 66-J with canonical policy §§16.1–16.3. Updated wire envelope, processing, recovery, ownership, design gates and earlier decision wording; retained historical synthetic limitations. Added 66-I §21 and 66-J §22 for volatile Main-owned sessions and group impact. No mandatory internal crypto or persistent witness; local safety, group gates, continuity and fresh authorization retained. Stale establishment plus stale authorization, entropy and residual queue verification remain open. No implementation or test execution.
 
+- 2026-12-05: reconciled 66-K hardware boundary and 66-L MCU/channel design with canonical policy and revised 66-I/J. A/K2 retained; CAN-FD remains prototype candidate, not finalized electrical design. T2-first/T3 fallback superseded; L-MCU-005–007 retired as mandatory selection requirements, IDs not reused; L-MCU-013/014 added for identity/configuration and safe update/reset. Existing MCU candidates retained without security-based ranking; exact peripheral budgets and current vendor pricing not evaluated. Corrected obsolete maintenance lease wording; 44 active channel test proposals retained. No implementation or test execution.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Reconcile 66-K/L hardware and MCU requirements with revised 66-I/J and canonical policy. Define replacement verification before retiring persistence-specific requirements.
+2. Define replacement verification and traceability for suites 53–65 and 66-I/J/K/L under the revised baseline before retiring persistence-specific verification. Then resume protocol design.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
