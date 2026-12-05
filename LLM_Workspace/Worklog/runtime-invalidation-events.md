@@ -184,7 +184,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-01: reviewed suite 62–65 test sources, FormaGroupCommitGate and FormaCommandReceiver, and VALIDATION.md. Retain all-required-peer readiness, partial failure revocation, restart denial, local group authorization, stale-context rejection and fragment-time revocation. Replace persistent reservation/witness dependencies with current-session readiness and authorization; retain historical tests/results. Suites 53–61 persistence-specific requirements are retirement candidates under the approved baseline, contingent on replacement validation. Suite 65 optional legacy gate and synthetic metadata are limitations, not production guarantees. No implementation or test execution.
 
+- 2026-12-05: reconciled 66-I and 66-J with canonical policy §§16.1–16.3. Updated wire envelope, processing, recovery, ownership, design gates and earlier decision wording; retained historical synthetic limitations. Added 66-I §21 and 66-J §22 for volatile Main-owned sessions and group impact. No mandatory internal crypto or persistent witness; local safety, group gates, continuity and fresh authorization retained. Stale establishment plus stale authorization, entropy and residual queue verification remain open. No implementation or test execution.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Reconcile 66-I/J communication requirements and architecture with the approved baseline and completed 53–65 impact review; then reconcile 66-K/L hardware and MCU requirements. Define replacement verification before retiring persistence-specific requirements.
+2. Reconcile 66-K/L hardware and MCU requirements with revised 66-I/J and canonical policy. Define replacement verification before retiring persistence-specific requirements.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
