@@ -5,15 +5,17 @@ Date: 2026-10-26. Design-only, no 66-J tests or hardware implementation.
 Related: FORMA_COMMUNICATION_PROTOCOL_REQUIREMENTS.md (66-I); suites 50–65 and 66-A–H.
 This is a working design note, not an HLDocS v0.6.1-compliant formal spec.
 
+Baseline revision (2026-12-05): apply the approved [communication policy](../../docs/ja-JP/基本方針/データ連携・通信.md), Sections 16.1–16.3. Internal cryptographic authentication, intentional compromise resistance and protected persistent generation witnesses are not mandatory. Peer/configuration checks and integrity validation do not prove cryptographic identity. Independent safety enforcement remains mandatory. Historical synthetic evidence is unchanged; replacement validation is pending.
+
 ## 1. Functional topology and trust boundaries
 
 ```text
 Main Controller (motion planning / user command / group coordination)
     |
-    | authenticated logical requests; no direct motor authority
+    | validated logical requests; no direct motor authority
     v
 Receiver / transport boundary (routing, reassembly, peer admission,
-    anti-replay, generation checks, mandatory normal/maintenance gating)
+    duplicate rejection, session checks, mandatory normal/maintenance gating)
     |
     | candidate CAN-FD physical bus; NOT YET SELECTED/VERIFIED
     +-----------+------------+-------------+
@@ -31,29 +33,29 @@ A Receiver may be logically co-located with Main or distributed in each Forma. I
 | Responsibility | Main | Receiver | Forma | External hardware/service |
 | --- | --- | --- | --- | --- |
 | Group intent / requested movement | owns | forwards | validates | — |
-| Peer enrollment / session admission | requests | validates | independently validates | trusted credential/epoch anchor TBD |
+| Peer identification / session admission | owns ID allocation and recent history | validates | independently validates current context | — |
 | Fragment assembly / routing | — | owns where implemented | independently validates completed command | — |
 | Normal group authority | coordinates | mandatory gate | mandatory local verification | — |
 | Maintenance clearance | requests | must not bypass | **final decision** | safety evidence sensors TBD |
 | Per-operation scope and concurrent limits | requests | checks envelope | **final decision and continuous checks** | — |
 | Link/watchdog timeout | may monitor | may monitor | **independent mandatory monitor** | independent inhibit TBD |
 | STOP / latch | may request | forwards | **locally triggers** | **physical inhibit** TBD |
-| Restart/recovery | coordinates | new authenticated session | **local re-evaluation** | operator/service authorization TBD |
+| Restart/recovery | coordinates | new session | **local re-evaluation** | operator/service authorization TBD |
 
 Receiver ACCEPT/ACK is only a protocol decision; a separate sensor or drive feedback is required to claim physical stop. Main power loss must not disable the local watchdog or safety inhibit.
 
-## 3. Proposed session and generation ownership
-- Distinguish **device identity**, **boot epoch**, **authenticated link session**, and **operation/clearance revision**. Do not reuse a single untrusted string as all four.
-- A trusted provisioned identity is bound to each Forma and its designated authorized Main/Receiver peers. Enrollment and replacement/revocation require an explicit service policy.
-- The Forma must not accept a generation asserted by Main as authentic without local verification. Boot epochs must be unique and rollback-resistant within the threat model; the protected monotonic witness in suites 58–61 is an unimplemented hardware dependency.
-- A session handshake must bind both peers' identities, protocol version, fresh nonces/epochs, negotiated capabilities, and authorization policy to authenticated messages. Cryptographic mechanism and key lifecycle are OPEN; no algorithm selected.
-- Reboot, peer identity change, timeout, bus-off, generation change, or detected rollback invalidates outstanding grants and enters STOP/inhibited mode.
-- Request IDs are per authenticated sender+logical destination+communication session (approved 66-I Section 19); sequence numbers are per authenticated sender+logical destination+session/epoch (approved 66-I Section 9). Both are bounded; exhaustion or wrap without approved rollover handshake **fails closed**.
-- Session establishment means *communication ready*, not *drive authorized*. Clearance and each operation authorization remain separate.
+## 3. Approved session ownership and initialization
+
+- Distinguish configured device identity, current communication session and operation/clearance revision. No independent persistent boot epoch is mandatory.
+- Main allocates random session IDs across individual/group/broadcast destinations, checking active IDs and bounded recent-ID history in RAM. Regenerate collisions; bounded failure denies establishment. Forma retains current established IDs; no mandatory local RNG or retired-ID history.
+- Common initialization covers power-on, hot plug, firmware update and abnormal restart. Main restart reinitializes control relationships with all Forma. Validate device/configuration/version and establish fresh context before readiness.
+- A new session establishment request resets affected communication state and invalidates old grants and queued requests. Duplicate current establishment requests resend the response without resetting. Discard old normal requests and mismatched responses. Resolve delayed establishment inconsistencies through shared reconciliation, without dedicated generation ordering.
+- Reboot, peer change, timeout, bus-off or session change invalidates affected grants and invokes applicable local safety policy. Session establishment cannot release STOP or grant drive.
+- Request IDs and sequences follow 66-I Sections 9, 17–20. Session freshness, stale establishment plus stale authorization, startup entropy and residual queue handling require verification; no physical safety claim.
 
 ## 4. Forma-local safety state proposal
 ```text
-UNBOUND / BOOT_SAFE  -- authenticated session --> CONNECTED_INHIBITED
+UNBOUND / BOOT_SAFE  -- validated session --> CONNECTED_INHIBITED
 CONNECTED_INHIBITED -- explicit maintenance entry --> MAINTENANCE_DENIED
 MAINTENANCE_DENIED -- local verified clearance --> MAINTENANCE_CLEARED
 MAINTENANCE_CLEARED -- scoped grant --> OPERATION_ELIGIBLE
@@ -67,17 +69,17 @@ STOP_LATCHED -- verified physical stop + service recovery --> CONNECTED_INHIBITE
 - Normal group operation is a separate mutually exclusive branch from maintenance, with mandatory group authorization at Receiver **and** Forma. Do not treat clearance as permission to run motors.
 
 ## 5. Communication-loss timing budget (not numerical yet)
-Define: T_frame (arbitration/fragmentation), T_queue (bounded priority delay), T_verify (auth+parse), T_schedule (worst-case task jitter), T_detect (Forma-local watchdog), T_inhibit (drive-disable propagation), T_mechanical (verified safe physical response).
+Define: T_frame (arbitration/fragmentation), T_queue (bounded priority delay), T_verify (integrity/context checks + parse), T_schedule (worst-case task jitter), T_detect (Forma-local watchdog), T_inhibit (drive-disable propagation), T_mechanical (verified safe physical response).
 
-Safety assessment must bound worst-case T_detect + T_inhibit + T_mechanical against hazard-specific limits; request-to-action latency must bound T_frame + T_queue + T_verify + T_schedule. No fixed timeout is chosen before measurements and hazard analysis. A delayed but authenticated heartbeat must not reset a timer after expiration; deadline equality is expired. Monotonic receive time is authoritative; do not depend on wall-clock synchronization for local timeout.
+Safety assessment must bound worst-case T_detect + T_inhibit + T_mechanical against hazard-specific limits; request-to-action latency must bound T_frame + T_queue + T_verify + T_schedule. No fixed timeout is chosen before measurements and hazard analysis. A delayed but otherwise valid heartbeat must not reset a timer after expiration; deadline equality is expired. Monotonic receive time is authoritative; do not depend on wall-clock synchronization for local timeout.
 
 ## 6. Cross-suite integration requirements
 - Suites 50–52: reassembly and replay must be enforced on *every* production command path, including maintenance.
-- Suites 53–60: epoch persistence and coherent rollback are security boundaries, not solved by SQLite or a plain file witness.
+- Suites 53–61: retain historical evidence; replace persistence-specific requirements with common initialization and session freshness validation before retirement.
 - Suites 62–65: peer-local group commitment must be mandatory in production; optional legacy group gate is a bypass.
 - Suites 66-A–D: maintenance state, scoped grants, interference/load limits and stop scope remain Forma-local.
-- Suites 66-E–H: routing, link generation, heartbeat and packet ordering are synthetic; integrate only after authenticated session and watchdog design.
-- The exact wire payload, fragmentation, message authentication, bus scheduling, retry policy and boot/recovery handshakes are deferred until transport choice.
+- Suites 66-E–H: routing, link generation, heartbeat and packet ordering are synthetic; integrate only after session and watchdog design.
+- The exact wire payload, fragmentation, integrity checks, bus scheduling, retry policy and boot/recovery handshakes are deferred until transport choice.
 
 ## 7. Architecture decisions and gates
 | ID | Decision | State |
@@ -85,33 +87,33 @@ Safety assessment must bound worst-case T_detect + T_inhibit + T_mechanical agai
 | 66-J-D01 | Main requests, Forma decides locally; Receiver never overrides | PROPOSED BASELINE |
 | 66-J-D02 | Normal group and maintenance gates mandatory and mutually exclusive | PROPOSED BASELINE |
 | 66-J-D03 | Forma-local watchdog and latched STOP, independent of Main | PROPOSED BASELINE |
-| 66-J-D04 | Authenticated peer/session and rollback-resistant boot epoch | REQUIRED, TRUST ANCHOR OPEN |
+| 66-J-D04 | Configured peer validation and Main-owned volatile session lifecycle | APPROVED BASELINE; HANDSHAKE VALIDATION OPEN |
 | 66-J-D05 | CAN-FD for Forma bus | CANDIDATE, NOT SELECTED |
 | 66-J-D06 | Physical inhibit circuitry and STOP confirmation | OPEN HARDWARE GATE |
 | 66-J-D07 | Quantitative timing/timeout limits | OPEN MEASUREMENT GATE |
-| 66-J-D08 | Cryptographic protocol, keys, provisioning and replacement | OPEN SECURITY GATE |
+| 66-J-D08 | Internal cryptography and protected persistent witness | NOT MANDATORY IN BASIC SPECIFICATION |
 | 66-J-D09 | STOP latch recovery requiring independent confirmation | REQUIRED, RECOVERY POLICY OPEN |
 
 ## 8. Next design gate: 66-K
-Choose (a) physical topology and Receiver placement, (b) Forma controller/watchdog/inhibit hardware assumptions, (c) authentication/epoch trust anchor options. Only then define protocol encoding and formal HLDocS documents. No claim of verified STOP, authenticated wire authority, or real-time performance.
+Choose (a) physical topology and Receiver placement, (b) Forma controller/watchdog/inhibit hardware assumptions, (c) session freshness and initialization constraints. Only then define protocol encoding and formal HLDocS documents. No claim of verified STOP, authenticated wire authority, or real-time performance.
 
 ## 9. Approved upper/lower state reconciliation (2026-11-24)
 
-Main is authoritative for Main-owned maintenance-session validity; Forma retains local environment declaration, clearance, final operation authorization and safety authority. Receiver routes and validates without overriding Forma. Distinguish maintenance session from authenticated transport session.
+Main is authoritative for Main-owned maintenance-session validity; Forma retains local environment declaration, clearance, final operation authorization and safety authority. Receiver routes and validates without overriding Forma. Distinguish maintenance session from transport session.
 
-Use the shared state reconciliation mechanism in 66-I Section 8 on continuity loss, reconnect, epoch change, restart or mismatch. Unknown upper-owned state cannot authorize dependent operations. A valid response reconciles context only; it cannot release STOP, restore grants or bypass independent watchdog/K2. No maintenance-specific lease or periodic operator renewal is required. Exact protocol and timing remain open.
+Use the shared state reconciliation mechanism in 66-I Section 8 on continuity loss, reconnect, session change, restart or mismatch. Unknown upper-owned state cannot authorize dependent operations. A valid response reconciles context only; it cannot release STOP, restore grants or bypass independent watchdog/K2. No maintenance-specific lease or periodic operator renewal is required. Exact protocol and timing remain open.
 
 ## 10. Approved sequence scope (2026-11-25)
 
-Apply 66-I Section 9 (option B): independent directional sequence scopes for each authenticated sender/logical destination/session-epoch combination, including distinct group and broadcast destinations. No per-message-type subdivision. Group membership/baseline and continuity evidence remain open.
+Apply 66-I Section 9 (option B): independent directional sequence scopes for each validated sender/logical destination/session combination, including distinct group and broadcast destinations. No per-message-type subdivision. Group membership/baseline and continuity evidence remain open.
 
 ## 11. Approved heartbeat continuity evidence (2026-11-25)
 
-Apply 66-I Section 10 (option B): individual authenticated heartbeat carries latest transmitted sequence watermarks for relevant logical destinations, allowing detection of terminal gaps without a separate heartbeat per destination. State reconciliation remains independent of STOP recovery and operation authorization. Ordering, membership/baseline and payload/timing details remain open.
+Apply 66-I Section 10 (option B): individual validated heartbeat carries latest transmitted sequence watermarks for relevant logical destinations, allowing detection of terminal gaps without a separate heartbeat per destination. State reconciliation remains independent of STOP recovery and operation authorization. Ordering, membership/baseline and payload/timing details remain open.
 
 ## 12. Approved initial sequence baseline (2026-11-25)
 
-Apply 66-I Section 11 (option A): establish current authoritative state and corresponding sequence baseline through shared reconciliation on startup, reconnect, group entry, gap or epoch change. No separate initialization mechanism or first-message baseline inference. Dependent operations remain denied until confirmed; local safety and operation authorization remain independent. Snapshot ordering and membership transition details remain open.
+Apply 66-I Section 11 (option A): establish current authoritative state and corresponding sequence baseline through shared reconciliation on startup, reconnect, group entry, gap or session change. No separate initialization mechanism or first-message baseline inference. Dependent operations remain denied until confirmed; local safety and operation authorization remain independent. Snapshot ordering and membership transition details remain open.
 
 ## 13. Approved reconciliation during concurrent state changes (2026-11-25)
 
@@ -135,16 +137,20 @@ Apply 66-I Section 16 (option A): Main owns group membership; Forma retains conf
 
 ## 18. Approved sequence exhaustion policy (2026-11-27)
 
-Apply 66-I Section 17 (option A): renew authenticated communication session before sequence exhaustion, establish a fresh baseline, prohibit same-session wrap and retain existing grant invalidation and fresh authorization. No separate sequence generation field. Failed renewal/exhaustion fails closed. Width, threshold and group/broadcast transition details remain open; no guarantee of uninterrupted drive.
+Apply 66-I Section 17 (option A): renew communication session before sequence exhaustion, establish a fresh baseline, prohibit same-session wrap and retain existing grant invalidation and fresh authorization. No separate sequence generation field. Failed renewal/exhaustion fails closed. Width, threshold and group/broadcast transition details remain open; no guarantee of uninterrupted drive.
 
 ## 19. Approved logical destination session scope (2026-11-27)
 
-Apply 66-I Section 18 (option B): independent communication session management per individual Forma, group or broadcast logical destination. Renewal is scoped to that destination, while safety impact follows actual operation dependencies. Group/broadcast authentication and establishment remain open.
+Apply 66-I Section 18 (option B): independent communication session management per individual Forma, group or broadcast logical destination. Renewal is scoped to that destination, while safety impact follows actual operation dependencies. Group/broadcast establishment remain open.
 
 ## 20. Approved request-ID scope (2026-11-28)
 
-Apply 66-I Section 19 (option B): request-ID uniqueness per authenticated sender/logical destination/communication session, aligned with sequence scope. Retired-session history may be discarded only with continued rejection of old-session requests. No automatic cross-session re-execution; existing operation authorization remains mandatory. Allocation and bounded ledger details remain open.
+Apply 66-I Section 19 (option B): request-ID uniqueness per validated sender/logical destination/communication session, aligned with sequence scope. Retired-session history may be discarded only with continued rejection of old-session requests. No automatic cross-session re-execution; existing operation authorization remains mandatory. Allocation and bounded ledger details remain open.
 
 ## 21. Approved bounded request-ID history (2026-11-28)
 
 Apply 66-I Section 20 (option B): monotonic request-ID allocation, bounded duplicate history with rejection of IDs below the retained window, no duplicate execution or same-session wrap, and session renewal before exhaustion. Avoid redundant storage with sequence tracking where correctness permits. Resource sizing and exact retry/response behavior remain open.
+
+## 22. Approved baseline reconciliation (2026-12-05)
+
+Apply 66-I Section 21 and Section 3 above. Suites 62–65 retain all-required-peer readiness, partial failure revocation, restart denial, mandatory local group authorization and fragment-time checks. Replace persistent reservation/witness dependencies with current-session readiness and authorization. No claim of atomic physical group activation or verified hardware safety. Replacement verification is pending.
