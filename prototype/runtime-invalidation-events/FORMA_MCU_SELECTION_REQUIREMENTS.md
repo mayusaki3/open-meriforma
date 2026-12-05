@@ -7,7 +7,7 @@ References: FORMA_HARDWARE_BOUNDARY_OPTIONS.md (66-K), FORMA_COMMUNICATION_ARCHI
 ## 1. Approved baseline
 - A: Main Controller hosts logical gateway to a shared candidate CAN-FD bus; Forma independently makes final decision.
 - K2: independent external watchdog plus default-off motor-drive inhibit; external watchdog does not itself certify STO or safe joint behavior.
-- T2-first: prioritize MCU-protected secure boot, identity and keys; compare T3 external secure element if security or total cost demands it.
+- Apply revised 66-I/J/K and canonical policy §§16.1–16.3. T2-first/T3 security priority is superseded; no mandatory Forma RNG, secure boot, protected keys or persistent witness.
 - No electrical or motor safety validation has been completed.
 
 ## 2. Mandatory requirements before MCU approval
@@ -18,24 +18,26 @@ References: FORMA_HARDWARE_BOUNDARY_OPTIONS.md (66-K), FORMA_COMMUNICATION_ARCHI
 | L-MCU-002 | Adequate motor-control timers, ADC, PWM, capture, interrupts and GPIO | joint/actuator count and sensing topology first; verify pin mux |
 | L-MCU-003 | Independent local monotonic timer and bounded watchdog scheduling | measured worst-case execution and timer drift |
 | L-MCU-004 | Default-off drive inhibit through external watchdog/latch K2 | reset, brownout, hang, bus-off, fault injection and electrical feedback |
-| L-MCU-005 | Secure boot and authenticated firmware update | vendor boot path, configuration and provisioning demonstration |
-| L-MCU-006 | Device-unique protected identity/key and peer authentication | key isolation, lifecycle, provisioning, rotation and debug unlock evidence |
-| L-MCU-007 | Trusted monotonic epoch / rollback defense, or compatible T3 | **must independently demonstrate** counter semantics, persistence, endurance and anti-rollback |
-| L-MCU-008 | Bounded memory for authenticated frame/reassembly/replay ledger | memory budget based on actual payloads, session count and failure handling |
+| L-MCU-005 | RETIRED — mandatory secure boot/authenticated update | historical ID retained; not reused |
+| L-MCU-006 | RETIRED — mandatory protected identity/key and peer authentication | historical ID retained; not reused |
+| L-MCU-007 | RETIRED — mandatory persistent trusted witness | replacement session validation pending; ID not reused |
+| L-MCU-008 | Bounded memory for validated frame/reassembly/duplicate ledger | memory budget based on actual payloads, session count and failure handling |
 | L-MCU-009 | Recovery without automatic drive rearm | physical inhibit confirmation, operator/service policy and new clearance/grants |
-| L-MCU-010 | Traceable per-unit BOM and development effort | price at 1/10/100/1000 units, tax/shipping/currency/date, provisioning and PCB assembly |
-| L-MCU-011 | Production and debugging toolchain available | signed boot provisioning, flash recovery, documented debug lock behavior |
+| L-MCU-010 | Traceable per-unit BOM and development effort | price at 1/10/100/1000 units, tax/shipping/currency/date, programming and PCB assembly |
+| L-MCU-011 | Production and debugging toolchain available | programming, flash recovery and documented debugging |
 | L-MCU-012 | Power, temperature, dimensions and connector constraints | Forma mechanical and electrical requirements still unspecified |
+| L-MCU-013 | Configured device identification and firmware/configuration compatibility | common initialization and mismatch rejection |
+| L-MCU-014 | Safe firmware update/reset recovery | drive inhibited, fresh session and authorization; interrupted update recovery |
 
 ## 3. Preliminary MCU families (manufacturer evidence, not procurement decision)
 
 | Family | Confirmed official capabilities | Open questions |
 | --- | --- | --- |
-| STM32H533 | FDCAN; Cortex-M33 TrustZone; hardware cryptography, HUK-protected keys, ST-iRoT secure boot | exact SKU/pinout, PWM/ADC allocation, protected monotonic witness and endurance |
-| STM32H573 | FDCAN; Cortex-M33 TrustZone; crypto/HUK, ST-iRoT and Secure Manager | additional cost, size, power and whether extra features justify premium; epoch witness |
-| NXP S32K344 | CAN-FD; automotive-oriented HSE security and safety software ecosystem | per-Forma total cost, package and development burden, trust-anchor counter behavior |
+| STM32H533 | FDCAN; Cortex-M33 TrustZone; hardware cryptography, HUK-protected keys, ST-iRoT secure boot | exact SKU/pinout, PWM/ADC allocation, memory and cost |
+| STM32H573 | FDCAN; Cortex-M33 TrustZone; crypto/HUK, ST-iRoT and Secure Manager | additional cost, size, power and functional benefit |
+| NXP S32K344 | CAN-FD; automotive-oriented HSE security and safety software ecosystem | per-Forma total cost, package and development burden |
 
-**Working priority**: STM32H533 as first cost-oriented T2 candidate; STM32H573 as richer T2 comparison; S32K344 as automotive-oriented comparison. This is a **shortlist only**, not proof of security or a recommendation to order parts.
+**Working priority:** withdrawn pending functional comparison. Existing families remain candidates, not a ranked shortlist. Include lower-cost non-security-oriented CAN-FD MCUs when exact peripheral budgets are available. Manufacturer evidence below is historical, not refreshed pricing or availability.
 
 Manufacturer references (accessed 2026-11-04):
 - https://www.st.com/en/microcontrollers-microprocessors/stm32h523-533.html
@@ -46,22 +48,20 @@ Manufacturer references (accessed 2026-11-04):
 
 ## 4. Cost model: compare equivalent capability, not MCU unit price alone
 
-T2 = secure MCU + CAN-FD transceiver + external watchdog/latch + drive inhibit + power/passives + PCB/assembly + secure provisioning + development/maintenance allocation.
+Basic BOM = MCU + CAN-FD transceiver + external watchdog/latch + drive inhibit + power/passives + PCB/assembly + programming + development/maintenance allocation.
 
-T3 = alternative MCU + external secure element + its interface/passives + the same safety and bus components + PCB/assembly + provisioning + development/maintenance allocation.
-
-For each candidate obtain exact manufacturer part number, package, quantity price and verified protected epoch behavior. T2 can be cheaper due to fewer components, but a higher-priced secure MCU can reverse the result. No defensible unit-cost ranking without matched BOM and quantities.
+Compare exact part/package, peripheral allocation, memory, timing, power, temperature and quantity pricing at equivalent functional and safety requirements. No mandatory security premium. No defensible cost ranking without matched BOM and quantities.
 
 ## 5. Safety and timing gaps
 - Specify number and types of motors per Forma, PWM frequency, ADC sampling, encoder inputs, sensors, braking/holding requirements, supply voltage/current, and size before fixing pin count or MCU.
 - Establish T_detect + T_inhibit + T_mechanical for each hazardous actuator from measurements. Do not set a watchdog deadline by guessing.
-- Distinguish communication liveness from MCU-health supervisor; authenticated packet reception is not proof that motor-control firmware is healthy.
-- Verify secure boot **separately** from runtime session anti-replay and trusted monotonic epoch; a secure-storage EPOCH field does not automatically satisfy the 58–61 witness requirement.
+- Distinguish communication liveness from MCU-health supervisor; valid packet reception is not proof that motor-control firmware is healthy.
+- Verify common initialization, current-session rejection, update interruption and no automatic rearm; Main startup entropy is a separate Main requirement.
 
 ## 6. Required verification sequence
 1. Confirm per-Forma actuator, sensor, power and physical constraints (requirements gate).
 2. Produce pin/peripheral allocation and bus-load estimate for exact MCU SKUs (design gate).
-3. Define numbered unit and integration tests for CAN-FD, watchdog, reset/brownout, secure boot, protected epoch and motor inhibit (test specification gate).
+3. Define numbered unit and integration tests for CAN-FD, watchdog, reset/brownout, session initialization, update recovery and motor inhibit (test specification gate).
 4. Only after approved design and tests, implement firmware/driver integration and execute instrumented tests.
 5. Preserve distinction between existing 66-A–H synthetic 98/98 PASS and any future hardware evidence.
 
