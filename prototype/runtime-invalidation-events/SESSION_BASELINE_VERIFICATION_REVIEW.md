@@ -1,0 +1,57 @@
+Open MeriForma > Runtime Invalidation Events > Session Baseline Verification Review
+
+# Session baseline verification review
+
+Status: DESIGN REVIEW / proposed verification objectives, 2026-12-06. Not a formal HLDocS testspec; no tests implemented or executed. References: [canonical communication policy](../../docs/ja-JP/基本方針/データ連携・通信.md), [66-I](FORMA_COMMUNICATION_PROTOCOL_REQUIREMENTS.md), [66-J](FORMA_COMMUNICATION_ARCHITECTURE.md), [66-K](FORMA_HARDWARE_BOUNDARY_OPTIONS.md), [66-L MCU](FORMA_MCU_SELECTION_REQUIREMENTS.md), [66-L channels](FORMA_MOTOR_CHANNEL_DESIGN.md), [historical validation](VALIDATION.md).
+
+## 1. Traceability and disposition
+
+| Existing suite | Disposition | Retained objective / replacement |
+| --- | --- | --- |
+| 50–52 | Adapt/reuse | Fragment integrity, duplicate rejection, capacity; current session and bounded rejection boundary |
+| 53 | Adapt | Same-session rebuild cannot bypass history; fresh context requires explicit authorization; bounded capacity |
+| 54–60 | Retirement candidates | Persistent database/witness-specific checks outside basic scope; retain historical evidence; replacement validation required |
+| 61 | Retirement candidate | Protected witness requirements outside basic scope; retain independent physical inhibit and resource checks |
+| 62–63 | Adapt | Required peers, partial preparation failure, restart denial |
+| 64–65 | Adapt/reuse | Mandatory local group gate, matching context, fragment-time revocation; no optional bypass |
+| 66-A–H | Retain/adapt | Maintenance, local safety, concurrent operations, transport, watchdog, ordering; migrate generation assumptions |
+| 66-I/J | New objectives | Session allocation/reset, continuity and reconciliation |
+| 66-K/L | Hardware/design verification | Independent inhibit, timing, compatibility, update recovery; preserve channel proposals |
+
+Existing test_forma_sessions.py and test_main_forma_boot.py cover supplied session identifiers, readiness, explicit authorization, restart and invalid input; neither verifies random allocation or real handshake freshness. Reuse objectives rather than duplicate tests. Historical PASS is not new-baseline PASS.
+
+## 2. Proposed verification objectives (not executable cases)
+
+IDs below identify review objectives, not final test numbers. Parameterize equivalent cases and map to existing tests before adding code.
+
+| ID | Scenario | Expected result | Evidence level |
+| --- | --- | --- | --- |
+| SB-001 | Allocate ID; collision with active or recent ID | Retry; no duplicate allocation | Unit |
+| SB-002 | Repeated collision / RNG failure | Bounded failure, no establishment | Unit |
+| SB-003 | Recent history reaches capacity; power-off | Fixed capacity; no runtime persistence; active IDs still checked | Unit/integration |
+| SB-004 | Startup entropy and ID reuse risk | Demonstrate acceptable randomness for selected Main hardware and ID width; no absolute uniqueness claim | Hardware/design |
+| SB-005 | Power-on, hotplug, update, abnormal Forma/Main restart | Common initialization, old grants cleared, compatibility checked, no automatic drive | Integration |
+| SB-006 | New establishment, duplicate current establishment, old normal request, mismatched response | Reset affected context once; duplicate response only; reject old requests/responses | Integration |
+| SB-007 | Delayed old establishment followed by old authorization/command, including either peer restart | No stale grant or drive eligibility; reconciliation restores context only | Integration; blocking design gate |
+| SB-008 | Same-session receiver rebuild, ledger eviction, sequence/request exhaustion | No duplicate execution; reject below boundary; renew before wrap | Unit/integration |
+| SB-009 | Independent individual/group/broadcast scopes and opposite directions | No false gaps across scopes; renewal restrictions follow dependencies | Unit/integration |
+| SB-010 | Missing intermediate/final message, heartbeat watermark, in-flight arrival | Immediate dependent restrictions; bounded wait then reconciliation if needed | Integration |
+| SB-011 | Initial baseline, stale snapshot, concurrent notification, missing response | No stale rollback or premature validity; retry with capped interval | Integration |
+| SB-012 | Group entry/exit, missing required peer, partial preparation, coordinator restart | Confirm membership and readiness; no incomplete group authorization or auto restore | Integration |
+| SB-013 | Missing/wrong/revoked local group grant, revocation during fragments | Mandatory gate; no completed execution; no bypass | Integration |
+| SB-014 | Invalid frame/context, watchdog equality, bus-off, reconnect | No invalid liveness refresh; timeout wins; no automatic rearm | Integration |
+| SB-015 | Reset/brownout/MCU stall, external watchdog/latch, physical feedback | Verified independent inhibit and hazard-appropriate response; ACK not physical STOP | Instrumented hardware |
+| SB-016 | Device/config/version mismatch, interrupted firmware update | Inhibited until compatible initialization and fresh authorization | Integration/hardware |
+| SB-017 | Mixed traffic, resource exhaustion, scheduling | Bounded resources and measured deadlines; safe failure | Integration/hardware |
+
+## 3. Existing channel proposals
+
+66-L-CH-001–041 and 070–072 remain 44 active proposals. CH-009 checks invalid descriptor integrity/version or device mismatch, not mandatory digital signature. CH-039 checks confirmed termination/revocation, not a separate maintenance lease. Retired CH-042–069 remain retired. Common communication tests should be referenced rather than duplicated.
+
+## 4. Completion gates
+
+Finalize handshake, queue lifetime, numeric widths, history capacity, entropy, retry limits and timing before formal test specification. SB-007 is not solved merely by comparing the currently installed ID: an old establishment could install an old ID. No new generation mechanism is assumed; demonstrate a solution under approved baseline before retiring replacement-dependent checks. Formal numbered tests require approved design and HLDocS review; unit coverage target 100%, not yet measured. Hardware safety evidence remains separate from synthetic results.
+
+---
+
+Open MeriForma > Runtime Invalidation Events > Session Baseline Verification Review
