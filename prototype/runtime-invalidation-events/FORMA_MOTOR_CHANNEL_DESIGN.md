@@ -57,7 +57,7 @@ Each Forma declares its own channel count and may combine:
 | 66-L-CH-006 | B driver lacks requested control loop | Command rejected; no silent fallback |
 | 66-L-CH-007 | Missing required feedback | Operation rejected or stopped according to local fault policy |
 | 66-L-CH-008 | A/B channel fault during simultaneous operations | Isolate only with demonstrated safety independence; otherwise stop Forma |
-| 66-L-CH-009 | Invalid descriptor signature/version or Forma mismatch | Descriptor rejected, no drive rearm |
+| 66-L-CH-009 | Invalid descriptor integrity/version or Forma mismatch | Descriptor rejected, no drive rearm |
 | 66-L-CH-010 | Reboot or link recovery | Grants not restored; external inhibit remains engaged |
 | 66-L-CH-011 | Hardware watchdog timeout under stalled MCU | External inhibit engages (requires instrumented hardware test) |
 | 66-L-CH-012 | Inhibit command vs actual physical stop | Protocol ACK alone never reported as physical stop (hardware feedback test) |
