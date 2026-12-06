@@ -188,7 +188,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-05: reconciled 66-K hardware boundary and 66-L MCU/channel design with canonical policy and revised 66-I/J. A/K2 retained; CAN-FD remains prototype candidate, not finalized electrical design. T2-first/T3 fallback superseded; L-MCU-005–007 retired as mandatory selection requirements, IDs not reused; L-MCU-013/014 added for identity/configuration and safe update/reset. Existing MCU candidates retained without security-based ranking; exact peripheral budgets and current vendor pricing not evaluated. Corrected obsolete maintenance lease wording; 44 active channel test proposals retained. No implementation or test execution.
 
+- 2026-12-06: added SESSION_BASELINE_VERIFICATION_REVIEW.md with traceability/dispositions and SB-001–017 proposed verification objectives. Reviewed existing boot/session tests; reuse objectives, no random generation evidence. Corrected CH-009 obsolete signature wording; 44 channel proposals retained. SB-007 stale establishment followed by stale authorization remains blocking handshake verification. No formal testspec, code or execution; historical evidence retained.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Define replacement verification and traceability for suites 53–65 and 66-I/J/K/L under the revised baseline before retiring persistence-specific verification. Then resume protocol design.
+2. Resume protocol design: resolve common establishment freshness and residual queued traffic (SB-007), then numeric fields/resource/timing details. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
