@@ -154,3 +154,7 @@ Apply 66-I Section 20 (option B): monotonic request-ID allocation, bounded dupli
 ## 22. Approved baseline reconciliation (2026-12-05)
 
 Apply 66-I Section 21 and Section 3 above. Suites 62–65 retain all-required-peer readiness, partial failure revocation, restart denial, mandatory local group authorization and fragment-time checks. Replace persistent reservation/witness dependencies with current-session readiness and authorization. No claim of atomic physical group activation or verified hardware safety. Replacement verification is pending.
+
+## 23. Approved session-transition ordering boundary (2026-12-09)
+
+Apply 66-I Section 22. Main owns transition admission and transmission fencing; Receiver and Forma preserve the boundary through all applicable queues, retries, controller mailboxes, reassembly and dispatch. Restart paths must establish the same invariant before fresh authorization. No mandatory fixed drain delay or additional generation identifier. Failure to establish the boundary denies affected authorization; independent safety enforcement is unchanged. Transport-specific evidence remains open.
