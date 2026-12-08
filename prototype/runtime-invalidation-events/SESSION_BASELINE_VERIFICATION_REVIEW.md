@@ -32,7 +32,7 @@ IDs below identify review objectives, not final test numbers. Parameterize equiv
 | SB-004 | Startup entropy and ID reuse risk | Demonstrate acceptable randomness for selected Main hardware and ID width; no absolute uniqueness claim | Hardware/design |
 | SB-005 | Power-on, hotplug, update, abnormal Forma/Main restart | Common initialization, old grants cleared, compatibility checked, no automatic drive | Integration |
 | SB-006 | New establishment, duplicate current establishment, old normal request, mismatched response | Reset affected context once; duplicate response only; reject old requests/responses | Integration |
-| SB-007 | Delayed old establishment followed by old authorization/command, including either peer restart | No stale grant or drive eligibility; reconciliation restores context only | Integration; blocking design gate |
+| SB-007 | Session transition with pending transmissions, retries, controller mailboxes, receive/dispatch queues and either peer restart; inject delayed old establishment and authorization | Old work cannot cross the ordering boundary; if boundary cannot be established, deny affected authorization; no stale grant or automatic rearm | Integration/hardware; blocking verification |
 | SB-008 | Same-session receiver rebuild, ledger eviction, sequence/request exhaustion | No duplicate execution; reject below boundary; renew before wrap | Unit/integration |
 | SB-009 | Independent individual/group/broadcast scopes and opposite directions | No false gaps across scopes; renewal restrictions follow dependencies | Unit/integration |
 | SB-010 | Missing intermediate/final message, heartbeat watermark, in-flight arrival | Immediate dependent restrictions; bounded wait then reconciliation if needed | Integration |
@@ -50,7 +50,7 @@ IDs below identify review objectives, not final test numbers. Parameterize equiv
 
 ## 4. Completion gates
 
-Finalize handshake, queue lifetime, numeric widths, history capacity, entropy, retry limits and timing before formal test specification. SB-007 is not solved merely by comparing the currently installed ID: an old establishment could install an old ID. No new generation mechanism is assumed; demonstrate a solution under approved baseline before retiring replacement-dependent checks. Formal numbered tests require approved design and HLDocS review; unit coverage target 100%, not yet measured. Hardware safety evidence remains separate from synthetic results.
+Finalize handshake, transport-specific ordering boundary evidence, numeric widths, history capacity, entropy, retry limits and timing before formal test specification. SB-007 is not solved merely by comparing the currently installed ID: an old establishment could install an old ID. Apply 66-I §22 ordering boundary; no mandatory fixed drain delay or new generation mechanism. Demonstrate the invariant under restart and queue faults before retiring replacement-dependent checks. Formal numbered tests require approved design and HLDocS review; unit coverage target 100%, not yet measured. Hardware safety evidence remains separate from synthetic results.
 
 ---
 
