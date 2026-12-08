@@ -190,7 +190,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-06: added SESSION_BASELINE_VERIFICATION_REVIEW.md with traceability/dispositions and SB-001–017 proposed verification objectives. Reviewed existing boot/session tests; reuse objectives, no random generation evidence. Corrected CH-009 obsolete signature wording; 44 channel proposals retained. SB-007 stale establishment followed by stale authorization remains blocking handshake verification. No formal testspec, code or execution; historical evidence retained.
 
+- 2026-12-09: approved session-transition ordering boundary instead of additional generation identifiers or fixed drain delay. Updated 66-I §22, 66-J §23 and SB-007. Preserve ordering across software queues, retries, controller mailboxes, reassembly and dispatch, including restart. Fail closed if boundary cannot be established. Transport-specific completion/cancellation evidence remains open; no implementation or test execution.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: resolve common establishment freshness and residual queued traffic (SB-007), then numeric fields/resource/timing details. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: define common establishment handshake using approved ordering boundary, then numeric fields/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
