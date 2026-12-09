@@ -194,7 +194,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-09: approved option A logical-destination establishment. Added 66-I §23 and 66-J §24; updated SB-012. Group/broadcast request, individual responses and missing-peer retries preserving original logical scope/session. Existing reconciliation and heartbeat readiness reused; no separate establishment request ID. No implementation or test execution.
 
+- 2026-12-09: user revised Session ID to dynamic communication address, separate from Unit ID and Serial Number obtained after establishment. Reconciled canonical policy §§6,16.2–16.3, 66-I/J, hardware/MCU notes and SB-001–004. Random-ID generation/history/retry baseline superseded; historical decisions/results retained. Ordering boundary and safety retained. Discovery, address reuse versus retransmission, address space and wire design open. No code or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: size Session ID, recent history and collision retry bounds, then sequence/request IDs and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design unassigned-unit discovery and dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
