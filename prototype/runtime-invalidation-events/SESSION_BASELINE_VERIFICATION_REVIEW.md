@@ -37,7 +37,7 @@ IDs below identify review objectives, not final test numbers. Parameterize equiv
 | SB-009 | Independent individual/group/broadcast scopes and opposite directions | No false gaps across scopes; renewal restrictions follow dependencies | Unit/integration |
 | SB-010 | Missing intermediate/final message, heartbeat watermark, in-flight arrival | Immediate dependent restrictions; bounded wait then reconciliation if needed | Integration |
 | SB-011 | Initial baseline, stale snapshot, concurrent notification, missing response | No stale rollback or premature validity; retry with capped interval | Integration |
-| SB-012 | Group entry/exit, missing required peer, partial preparation, coordinator restart | Confirm membership and readiness; no incomplete group authorization or auto restore | Integration |
+| SB-012 | Group/broadcast establishment, individual responses, missing-peer retry, group entry/exit, partial preparation, coordinator restart | Preserve original scope on retry, do not replace individual session; confirm membership and all required readiness; no incomplete group authorization or auto restore | Integration |
 | SB-013 | Missing/wrong/revoked local group grant, revocation during fragments | Mandatory gate; no completed execution; no bypass | Integration |
 | SB-014 | Invalid frame/context, watchdog equality, bus-off, reconnect | No invalid liveness refresh; timeout wins; no automatic rearm | Integration |
 | SB-015 | Reset/brownout/MCU stall, external watchdog/latch, physical feedback | Verified independent inhibit and hazard-appropriate response; ACK not physical STOP | Instrumented hardware |
