@@ -158,3 +158,7 @@ Apply 66-I Section 21 and Section 3 above. Suites 62–65 retain all-required-pe
 ## 23. Approved session-transition ordering boundary (2026-12-09)
 
 Apply 66-I Section 22. Main owns transition admission and transmission fencing; Receiver and Forma preserve the boundary through all applicable queues, retries, controller mailboxes, reassembly and dispatch. Restart paths must establish the same invariant before fresh authorization. No mandatory fixed drain delay or additional generation identifier. Failure to establish the boundary denies affected authorization; independent safety enforcement is unchanged. Transport-specific evidence remains open.
+
+## 24. Approved logical-destination establishment (option A, 2026-12-09)
+
+Apply 66-I Section 23. Main sends one logical group/broadcast establishment request and tracks individual responses and readiness of required peers. Individual retry preserves the original established scope and session ID; it must not replace the individual communication session. Use existing state reconciliation and heartbeat readiness, not a separate synchronization mechanism. Preserve ordering boundary, local safety and explicit authorization. Exact transport mapping and membership transitions remain open.
