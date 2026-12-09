@@ -170,3 +170,7 @@ Apply 66-I Section 24. Session ID is a volatile dynamic communication address; U
 ## 26. Session lifecycle responsibility (approved option A, 2026-12-09)
 
 Apply 66-I §25. Main owns allocation, termination, old transmission/retry cancellation and identity mapping; Forma owns local inhibition, old grant invalidation, pending work discard and fresh communication state. Both peers and transport preserve the ordering boundary. Independent communication generation identification, protocol, counters and history are removed from the basic specification. Conformance is mandatory; implementation method is not prescribed. Replacement evidence remains pending.
+
+## 27. Discovery trigger ownership (approved option C, 2026-12-10)
+
+Apply 66-I §26. Main initiates startup discovery and owns the common discovery/allocation procedure; unassigned Forma initiates notification on attachment or local initialization. No mandatory periodic Main scan during normal operation. Notification recovery and concurrent responder selection remain detailed design gates.
