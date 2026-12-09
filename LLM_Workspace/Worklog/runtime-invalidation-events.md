@@ -192,7 +192,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-09: approved session-transition ordering boundary instead of additional generation identifiers or fixed drain delay. Updated 66-I §22, 66-J §23 and SB-007. Preserve ordering across software queues, retries, controller mailboxes, reassembly and dispatch, including restart. Fail closed if boundary cannot be established. Transport-specific completion/cancellation evidence remains open; no implementation or test execution.
 
+- 2026-12-09: approved option A logical-destination establishment. Added 66-I §23 and 66-J §24; updated SB-012. Group/broadcast request, individual responses and missing-peer retries preserving original logical scope/session. Existing reconciliation and heartbeat readiness reused; no separate establishment request ID. No implementation or test execution.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: define common establishment handshake using approved ordering boundary, then numeric fields/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: size Session ID, recent history and collision retry bounds, then sequence/request IDs and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
