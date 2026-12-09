@@ -166,3 +166,7 @@ Apply 66-I Section 23. Main sends one logical group/broadcast establishment requ
 ## 25. Dynamic address baseline (2026-12-09)
 
 Apply 66-I Section 24. Session ID is a volatile dynamic communication address; Unit ID and Serial Number are equipment identifiers obtained after establishment. Main owns the mapping. Established packets carry Session ID. Bootstrap routing, direction, group/broadcast address space and reuse versus retransmission are open. Existing readiness, local safety and ordering boundary remain mandatory. No random-ID history or entropy requirement for address allocation.
+
+## 26. Session lifecycle responsibility (approved option A, 2026-12-09)
+
+Apply 66-I §25. Main owns allocation, termination, old transmission/retry cancellation and identity mapping; Forma owns local inhibition, old grant invalidation, pending work discard and fresh communication state. Both peers and transport preserve the ordering boundary. Independent communication generation identification, protocol, counters and history are removed from the basic specification. Conformance is mandatory; implementation method is not prescribed. Replacement evidence remains pending.
