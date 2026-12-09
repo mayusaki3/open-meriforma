@@ -18,7 +18,7 @@ Status: DESIGN REVIEW / proposed verification objectives, 2026-12-06. Not a form
 | 66-I/J | New objectives | Session allocation/reset, continuity and reconciliation |
 | 66-K/L | Hardware/design verification | Independent inhibit, timing, compatibility, update recovery; preserve channel proposals |
 
-Existing test_forma_sessions.py and test_main_forma_boot.py cover supplied session identifiers, readiness, explicit authorization, restart and invalid input; neither verifies random allocation or real handshake freshness. Reuse objectives rather than duplicate tests. Historical PASS is not new-baseline PASS.
+Existing test_forma_sessions.py and test_main_forma_boot.py cover supplied session identifiers, readiness, explicit authorization, restart and invalid input; neither verifies dynamic address allocation or real handshake freshness. Reuse objectives rather than duplicate tests. Historical PASS is not new-baseline PASS.
 
 ## 2. Proposed verification objectives (not executable cases)
 
@@ -26,10 +26,10 @@ IDs below identify review objectives, not final test numbers. Parameterize equiv
 
 | ID | Scenario | Expected result | Evidence level |
 | --- | --- | --- | --- |
-| SB-001 | Allocate ID; collision with active or recent ID | Retry; no duplicate allocation | Unit |
-| SB-002 | Repeated collision / RNG failure | Bounded failure, no establishment | Unit |
-| SB-003 | Recent history reaches capacity; power-off | Fixed capacity; no runtime persistence; active IDs still checked | Unit/integration |
-| SB-004 | Startup entropy and ID reuse risk | Demonstrate acceptable randomness for selected Main hardware and ID width; no absolute uniqueness claim | Hardware/design |
+| SB-001 | Allocate dynamic address | Unambiguous active binding; no duplicate conflicting assignment | Unit |
+| SB-002 | Address space exhausted | No conflicting allocation or drive authorization | Unit |
+| SB-003 | Release/reuse and power-off | Volatile mapping; reuse only with verified ordering boundary | Unit/integration |
+| SB-004 | Multiple unassigned devices and post-establishment identity acquisition | Correct individual binding; no drive before identity/configuration validation | Integration/hardware |
 | SB-005 | Power-on, hotplug, update, abnormal Forma/Main restart | Common initialization, old grants cleared, compatibility checked, no automatic drive | Integration |
 | SB-006 | New establishment, duplicate current establishment, old normal request, mismatched response | Reset affected context once; duplicate response only; reject old requests/responses | Integration |
 | SB-007 | Session transition with pending transmissions, retries, controller mailboxes, receive/dispatch queues and either peer restart; inject delayed old establishment and authorization | Old work cannot cross the ordering boundary; if boundary cannot be established, deny affected authorization; no stale grant or automatic rearm | Integration/hardware; blocking verification |
@@ -50,8 +50,9 @@ IDs below identify review objectives, not final test numbers. Parameterize equiv
 
 ## 4. Completion gates
 
-Finalize handshake, transport-specific ordering boundary evidence, numeric widths, history capacity, entropy, retry limits and timing before formal test specification. SB-007 is not solved merely by comparing the currently installed ID: an old establishment could install an old ID. Apply 66-I §22 ordering boundary; no mandatory fixed drain delay or new generation mechanism. Demonstrate the invariant under restart and queue faults before retiring replacement-dependent checks. Formal numbered tests require approved design and HLDocS review; unit coverage target 100%, not yet measured. Hardware safety evidence remains separate from synthetic results.
+Finalize handshake, transport-specific ordering boundary evidence, discovery, address allocation/reuse, numeric widths and retry limits and timing before formal test specification. SB-007 is not solved merely by comparing the currently installed ID: a reused address could accept old traffic. Apply 66-I §22 ordering boundary; no mandatory fixed drain delay or new generation mechanism. Demonstrate the invariant under restart and queue faults before retiring replacement-dependent checks. Formal numbered tests require approved design and HLDocS review; unit coverage target 100%, not yet measured. Hardware safety evidence remains separate from synthetic results.
 
 ---
 
 Open MeriForma > Runtime Invalidation Events > Session Baseline Verification Review
+
