@@ -47,11 +47,11 @@ Receiver ACCEPT/ACK is only a protocol decision; a separate sensor or drive feed
 ## 3. Approved session ownership and initialization
 
 - Distinguish configured device identity, current communication session and operation/clearance revision. No independent persistent boot epoch is mandatory.
-- Main allocates random session IDs across individual/group/broadcast destinations, checking active IDs and bounded recent-ID history in RAM. Regenerate collisions; bounded failure denies establishment. Forma retains current established IDs; no mandatory local RNG or retired-ID history.
-- Common initialization covers power-on, hot plug, firmware update and abnormal restart. Main restart reinitializes control relationships with all Forma. Validate device/configuration/version and establish fresh context before readiness.
-- A new session establishment request resets affected communication state and invalidates old grants and queued requests. Duplicate current establishment requests resend the response without resetting. Discard old normal requests and mismatched responses. Resolve delayed establishment inconsistencies through shared reconciliation, without dedicated generation ordering.
+- Main assigns dynamic communication addresses (Session IDs) and manages unambiguous active bindings. Forma retains current assigned addresses; random generation and recent random-ID history are not mandatory. Address space and discovery remain open.
+- Common initialization covers power-on, hot plug, firmware update and abnormal restart. Main restart reinitializes control relationships with all Forma. Establish communication, then obtain Unit ID and Serial Number and validate device/configuration/version and state before readiness.
+- A new session establishment request resets affected communication state and invalidates old grants and queued requests. Duplicate requests within the same allocation resend the response without resetting; numeric address equality alone is insufficient across reuse. Discard old normal requests and mismatched responses. Resolve delayed establishment inconsistencies through shared reconciliation, without dedicated generation ordering.
 - Reboot, peer change, timeout, bus-off or session change invalidates affected grants and invokes applicable local safety policy. Session establishment cannot release STOP or grant drive.
-- Request IDs and sequences follow 66-I Sections 9, 17–20. Session freshness, stale establishment plus stale authorization, startup entropy and residual queue handling require verification; no physical safety claim.
+- Request IDs and sequences follow 66-I Sections 9, 17–20. Session freshness, stale establishment plus stale authorization, address reuse and residual queue handling require verification; no physical safety claim.
 
 ## 4. Forma-local safety state proposal
 ```text
@@ -162,3 +162,7 @@ Apply 66-I Section 22. Main owns transition admission and transmission fencing; 
 ## 24. Approved logical-destination establishment (option A, 2026-12-09)
 
 Apply 66-I Section 23. Main sends one logical group/broadcast establishment request and tracks individual responses and readiness of required peers. Individual retry preserves the original established scope and session ID; it must not replace the individual communication session. Use existing state reconciliation and heartbeat readiness, not a separate synchronization mechanism. Preserve ordering boundary, local safety and explicit authorization. Exact transport mapping and membership transitions remain open.
+
+## 25. Dynamic address baseline (2026-12-09)
+
+Apply 66-I Section 24. Session ID is a volatile dynamic communication address; Unit ID and Serial Number are equipment identifiers obtained after establishment. Main owns the mapping. Established packets carry Session ID. Bootstrap routing, direction, group/broadcast address space and reuse versus retransmission are open. Existing readiness, local safety and ordering boundary remain mandatory. No random-ID history or entropy requirement for address allocation.
