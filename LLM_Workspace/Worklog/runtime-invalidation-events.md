@@ -200,6 +200,8 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-10: approved option C discovery triggers: Main startup discovery plus Forma unassigned notification, shared Main-managed discovery/allocation procedure. Updated 66-I §26 and 66-J §27. No mandatory periodic Main scan; notification loss recovery and concurrent responder selection remain open. No code or tests.
 
+- 2026-12-10: approved discovery initiation option C; verified 66-I §26 and 66-J §27 record Main startup discovery and Forma unassigned notification with common allocation. Concurrent responder selection and notification recovery remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
 2. Resume protocol design: design concurrent unassigned-unit selection/collision resolution and dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
