@@ -16,8 +16,8 @@ Baseline revision (2026-12-05): apply the approved [communication policy](../../
 | Field | Purpose | Mandatory constraint |
 | --- | --- | --- |
 | protocol_version | reject incompatible peers | exact supported version; fail closed |
-| source_id, destination_forma_id | explicit routing/identity | validated against configured peer and routing scope |
-| session_id | identify current communication context | Main-generated random ID, active/recent volatile collision checks; no mandatory independent persistent boot epoch |
+| routing/direction | identify communication direction and scope | exact fields open; Unit ID and Serial Number are not mandatory packet fields |
+| session_id | dynamic communication address | Main-assigned, unambiguous active binding; no mandatory random ID or persistent epoch |
 | message_type | heartbeat, maintenance entry/exit, clearance, authorize/start/finish, stop, ack, fault | strict allowlist; mode-specific |
 | request_id | correlate one-shot request and response | unique per validated sender+logical destination+communication session, bounded history |
 | sequence | anti-replay/order | monotonic per validated sender + logical destination + session; rollover policy required (Section 17) |
@@ -68,7 +68,7 @@ No encoding, bit width, CAN-FD frame fragmentation, cryptographic primitive, key
 ## 6. Design gates before wire/firmware implementation
 - [ ] Define topology: Main ↔ Receiver ↔ Forma, trust zones, independent watchdog ownership, power-cut responsibility.
 - [ ] Select transport (including CAN-FD bus loading and fragmentation) and maximum payload size.
-- [ ] Define peer/configuration checks, Main-owned random session allocation, startup randomness, bounded volatile history and reset handshake.
+- [ ] Define peer/configuration checks, Main-owned dynamic address allocation, discovery, reuse boundary and reset handshake.
 - [ ] Define numeric protocol fields, byte order, serialization, length bounds, error codes, replay window and wrap/exhaustion.
 - [ ] Establish quantitative watchdog/heartbeat/deadline budgets from measured worst-case bus and scheduling delays.
 - [ ] Define local safety state machine, verified STOP feedback, independent power inhibit, service recovery authorization.
@@ -143,9 +143,9 @@ Request-ID uniqueness is scoped to validated sender, logical destination and com
 
 Allocate monotonically increasing request IDs within each approved scope. Maintain bounded duplicate detection history and a rejection boundary: IDs older than the retained window must not become eligible for new execution after eviction. Never execute a duplicate request. Renew the communication session before ID exhaustion; no same-session wrap. Preserve sequence continuity and authorization checks independently; share storage with sequence tracking where correctness permits. Window size, ID width, data structure and exact response/retry behavior remain open pending resource and communication design. No implementation or test execution.
 
-## 21. Approved common initialization and volatile session lifecycle (2026-12-05)
+## 21. Common initialization and dynamic address lifecycle (revised 2026-12-09)
 
-Apply canonical policy Sections 16.2–16.3 and 66-J Section 3. Main allocates random session IDs, checks active and bounded recent IDs in RAM, retries collisions within a bound and denies establishment on failure. Forma checks current session; no mandatory local RNG, retired-ID history or protected persistent epoch. New establishment resets affected context and grants; duplicate current establishment is idempotent. Discard old normal requests and mismatched responses; reconcile delayed establishment inconsistencies. Verify that stale establishment followed by stale authorization cannot restore drive, including after restart. ID width, entropy, history capacity, retry limit, handshake and queue handling remain open. Preserve local safety, watchdog, STOP/K2 and fresh authorization. No implementation or test execution.
+Apply canonical policy Sections 16.2–16.3. Main assigns dynamic Session IDs; Unit ID and Serial Number are obtained after communication establishment. Active bindings must be unambiguous. Random allocation, recent random-ID history and collision regeneration are no longer mandatory. Establishment does not imply readiness or drive authorization. Preserve ordering boundary, old grant invalidation, local safety and reconciliation. Discovery, address reuse, reserved values and allocation capacity remain open.
 
 ## 22. Approved session-transition ordering boundary (2026-12-09)
 
@@ -153,4 +153,8 @@ Preserve transmission and processing order across session transitions for each a
 
 ## 23. Approved logical-destination establishment (option A, 2026-12-09)
 
-Use a common establishment request/response for individual, group and broadcast sessions. Main sends to the logical destination; each required Forma responds individually. Retry only missing peers using the same session ID and original logical scope, with individual delivery distinct from the scope being established. Duplicate current establishment is idempotent. Correlate responses by session ID, logical scope and expected responding peer; no separate establishment request ID is required. Logical fields: message type, source, delivery destination, established logical scope, protocol version, session ID, integrity, and response result/reason. Encoding may share fields when unambiguous. Apply Section 22 ordering boundary before establishment, validate configured device/version and use existing reconciliation for state and baseline; readiness reported through existing heartbeat. No drive authorization until all required peers are confirmed ready and fresh authorization is granted. Group membership remains Main-owned; exact membership transition, retry timing and wire encoding remain open. No implementation or test execution.
+Use a common establishment request/response for individual, group and broadcast sessions. Main sends to the logical destination; each required Forma responds individually. Retry only missing peers using the same session ID and original logical scope, with individual delivery distinct from the scope being established. Duplicate establishment must be idempotent within the same allocation; distinguish reuse of the same numeric address. Correlation and bootstrap routing require reassessment; no separate establishment request ID is mandated. Logical fields: message type, source, delivery destination, established logical scope, protocol version, session ID, integrity, and response result/reason. Encoding may share fields when unambiguous. Apply Section 22 ordering boundary before establishment, obtain and validate device identity/configuration/version after communication establishment and use existing reconciliation for state and baseline; readiness reported through existing heartbeat. No drive authorization until all required peers are confirmed ready and fresh authorization is granted. Group membership remains Main-owned; exact membership transition, retry timing and wire encoding remain open. No implementation or test execution.
+
+## 24. Dynamic address baseline (2026-12-09)
+
+Session ID is the dynamic address on established-session packets, not a physical identity or generation token. Main manages active bindings. Sections 9–23 retain their functional safety and scope objectives; any assumption that a changed numeric ID alone proves a new session, or that identity is known before initial establishment, is superseded. Bootstrap discovery and assignment, address reuse versus retransmission, group/broadcast addressing, direction encoding and sequence exhaustion renewal mechanics require detailed design. No implementation or test execution.
