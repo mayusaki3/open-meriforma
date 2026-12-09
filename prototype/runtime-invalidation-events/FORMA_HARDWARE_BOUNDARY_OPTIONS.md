@@ -33,7 +33,7 @@ Working design review only; not a formal HLDocS v0.6.1 specification.
 
 ## 3. Approved basic hardware security scope (2026-12-05)
 
-Apply canonical communication policy §§16.1–16.3 and revised 66-I/J. The historical T2-first/T3 fallback selection is superseded for the basic specification. Secure boot, protected keys, secure elements and persistent monotonic witnesses are not mandatory MCU selection conditions. Special-purpose security belongs to separate requirements. Main generates random session IDs and manages bounded volatile history; Forma validates current session and configured identity, without mandatory local random generation. Firmware update and restart use common initialization and fresh authorization. Replacement validation remains pending.
+Apply canonical communication policy §§16.1–16.3 and revised 66-I/J. The historical T2-first/T3 fallback selection is superseded for the basic specification. Secure boot, protected keys, secure elements and persistent monotonic witnesses are not mandatory MCU selection conditions. Special-purpose security belongs to separate requirements. Main assigns volatile dynamic Session IDs; Forma validates current binding and configured identity after establishment. No mandatory random-ID generation or history. Firmware update and restart use common initialization and fresh authorization. Replacement validation remains pending.
 
 ## 4. Candidate requirements for MCU selection
 - CAN-FD controller and transceiver compatibility, receive filters, error counters, bus-off detection/recovery.
@@ -53,7 +53,7 @@ Apply canonical communication policy §§16.1–16.3 and revised 66-I/J. The his
 | CAN-FD bus | Arbitration, fragmentation, bus-off, termination and EMC | Load/latency/fault measurements |
 | Forma MCU → inhibit | Reset/brownout/watchdog removes drive enable | Oscilloscope and physical driver tests |
 | Inhibit → motor/joint | Torque removal/holding/braking as hazard demands | Instrumented joint stop tests |
-| Session initialization | Current session checks, old requests rejected, no restored grants | Restart, delayed-message and collision tests |
+| Session initialization | Current session checks, old requests rejected, no restored grants | Restart, delayed-message and address allocation/reuse tests |
 | Recovery | Physical stop confirmed; operator/service permission; fresh session/clearance/grant | Service recovery and power-cycle tests |
 | Cross-Forma group | No authorization before all required peers are ready; partial failure triggers applicable safety response | Multi-node fault injection and group-commit validation |
 
