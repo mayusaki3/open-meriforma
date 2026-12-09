@@ -52,6 +52,24 @@ IDs below identify review objectives, not final test numbers. Parameterize equiv
 
 Finalize handshake, transport-specific ordering boundary evidence, discovery, address allocation/reuse, numeric widths and retry limits and timing before formal test specification. SB-007 is not solved merely by comparing the currently installed ID: a reused address could accept old traffic. Apply 66-I §22 ordering boundary; no mandatory fixed drain delay or new generation mechanism. Demonstrate the invariant under restart and queue faults before retiring replacement-dependent checks. Formal numbered tests require approved design and HLDocS review; unit coverage target 100%, not yet measured. Hardware safety evidence remains separate from synthetic results.
 
+## 5. Mandatory session lifecycle conformance objectives (approved 2026-12-09)
+
+These are mandatory acceptance objectives, not executed tests or final HLDocS test cases. FST identifiers are provisional objective references; reuse existing SB objectives rather than duplicate execution.
+
+| Objective | Forma stimulus | Required result | Trace |
+|---|---|---|---|
+| FST-001 | Power on | Unestablished; drive inhibited | SB-005,015 |
+| FST-002 | Establish communication | Communication available; drive not authorized | SB-006,016 |
+| FST-003 | Terminate active session | Old grants invalidated | SB-006,007 |
+| FST-004 | Terminate with queued or partial work | Discard old pending work; no later execution | SB-007,013 |
+| FST-005 | New establishment reusing numeric address after termination | Fresh communication state; no old grants or work inherited | SB-003,006,007 |
+| FST-006 | New establishment with different address | Fresh communication state; no old grants or work inherited | SB-006,007 |
+| FST-007 | Forma restart | No old authorization restored | SB-005,015 |
+| FST-008 | Firmware update and restart | Common initialization; inhibit until compatible and freshly authorized | SB-016 |
+| FST-009 | Reestablish without fresh operation authorization | No drive | SB-006,014 |
+
+Main mandatory objectives: stop admission, transmission and retry of old work at termination; invalidate old grants and never transfer them to replacement units (SB-005,007). Integration mandatory objectives: verify ordering boundary across both peers, queues and transport; exercise same-address reuse and physical unit replacement with pending old traffic, deny authorization if boundary cannot be established (SB-003,004,007). Forma alone cannot distinguish a stale packet with a reused address. Duplicate establishment within one allocation remains idempotent (SB-006). Independent generation mechanisms are removed from the basic specification; historical results remain evidence for old designs, not new conformance. Final test numbering, procedures and hardware evidence remain pending.
+
 ---
 
 Open MeriForma > Runtime Invalidation Events > Session Baseline Verification Review
