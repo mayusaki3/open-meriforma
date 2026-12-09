@@ -56,7 +56,7 @@ Compare exact part/package, peripheral allocation, memory, timing, power, temper
 - Specify number and types of motors per Forma, PWM frequency, ADC sampling, encoder inputs, sensors, braking/holding requirements, supply voltage/current, and size before fixing pin count or MCU.
 - Establish T_detect + T_inhibit + T_mechanical for each hazardous actuator from measurements. Do not set a watchdog deadline by guessing.
 - Distinguish communication liveness from MCU-health supervisor; valid packet reception is not proof that motor-control firmware is healthy.
-- Verify common initialization, current-session rejection, update interruption and no automatic rearm; Main startup entropy is a separate Main requirement.
+- Verify common initialization, current-session rejection, update interruption and no automatic rearm; dynamic address allocation and discovery are separate Main/protocol requirements.
 
 ## 6. Required verification sequence
 1. Confirm per-Forma actuator, sensor, power and physical constraints (requirements gate).
