@@ -198,7 +198,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-09: approved option A removal of independent communication generation identifiers/protocol/counters/history from basic specification. Canonical §§16.2,16.4, 66-I §25, 66-J §26 and verification review §5 updated. Mandatory Forma conformance objectives FST-001–009 (provisional), Main and integration responsibilities traced to existing SB objectives. Preserve historical results; replacement evidence and final test specification pending. No implementation or execution.
 
+- 2026-12-10: approved option C discovery triggers: Main startup discovery plus Forma unassigned notification, shared Main-managed discovery/allocation procedure. Updated 66-I §26 and 66-J §27. No mandatory periodic Main scan; notification loss recovery and concurrent responder selection remain open. No code or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design unassigned-unit discovery and dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design concurrent unassigned-unit selection/collision resolution and dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
