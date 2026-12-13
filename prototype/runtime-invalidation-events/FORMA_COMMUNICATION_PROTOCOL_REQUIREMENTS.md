@@ -170,3 +170,7 @@ Combine Main-initiated discovery at power-on/Main restart with Forma-initiated u
 ## 27. Multiple temporary discovery candidates (approved 2026-12-13)
 
 Unassigned Forma generates and reports multiple indexed temporary values. Main selects an index/value pair unique among received lists and broadcasts it with proposed Session ID. Matching unassigned Forma participates in establishment. Candidates are volatile, bootstrap-only, not physical identity or generation. Count, width, response contention, identical lists and unseen responders remain open. Received-list uniqueness alone does not establish unique binding; inhibit drive until binding and readiness are verified.
+
+## 28. Random discovery response delay (approved option A, 2026-12-13)
+
+Unassigned Forma waits a randomized interval after discovery request before reporting indexed temporary candidates. Established Forma does not participate. Unassigned responders retry; random delay reduces contention but does not guarantee unique binding. Timing, retry intervals, transport-specific collision detection and ambiguous assignment recovery remain open. Existing drive inhibition remains mandatory.
