@@ -166,3 +166,7 @@ Independent communication generation identifiers, generation identification prot
 ## 26. Unassigned unit discovery triggers (approved option C, 2026-12-10)
 
 Combine Main-initiated discovery at power-on/Main restart with Forma-initiated unassigned notification on attachment or local initialization. Both triggers enter the same Main-managed discovery and dynamic address assignment procedure. Periodic Main discovery during normal operation is not mandatory; lost notifications must be recoverable. Unit ID and Serial Number are acquired only after session establishment. Concurrent unassigned responders, temporary selection, collision resolution, notification retry and transport mapping remain open. No drive authorization during discovery. No implementation or test execution.
+
+## 27. Multiple temporary discovery candidates (approved 2026-12-13)
+
+Unassigned Forma generates and reports multiple indexed temporary values. Main selects an index/value pair unique among received lists and broadcasts it with proposed Session ID. Matching unassigned Forma participates in establishment. Candidates are volatile, bootstrap-only, not physical identity or generation. Count, width, response contention, identical lists and unseen responders remain open. Received-list uniqueness alone does not establish unique binding; inhibit drive until binding and readiness are verified.
