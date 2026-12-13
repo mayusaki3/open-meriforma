@@ -174,3 +174,7 @@ Apply 66-I §25. Main owns allocation, termination, old transmission/retry cance
 ## 27. Discovery trigger ownership (approved option C, 2026-12-10)
 
 Apply 66-I §26. Main initiates startup discovery and owns the common discovery/allocation procedure; unassigned Forma initiates notification on attachment or local initialization. No mandatory periodic Main scan during normal operation. Notification recovery and concurrent responder selection remain detailed design gates.
+
+## 28. Temporary candidate selection (approved 2026-12-13)
+
+Apply 66-I §27. Forma generates indexed candidates; Main selects index/value and assigns Session ID. Resolve response contention and ambiguous binding before authorization. No persistent or normal-traffic candidate state.
