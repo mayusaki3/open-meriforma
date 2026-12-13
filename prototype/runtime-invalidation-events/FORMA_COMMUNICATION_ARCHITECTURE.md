@@ -178,3 +178,7 @@ Apply 66-I §26. Main initiates startup discovery and owns the common discovery/
 ## 28. Temporary candidate selection (approved 2026-12-13)
 
 Apply 66-I §27. Forma generates indexed candidates; Main selects index/value and assigns Session ID. Resolve response contention and ambiguous binding before authorization. No persistent or normal-traffic candidate state.
+
+## 29. Discovery response contention (approved option A, 2026-12-13)
+
+Apply 66-I §28. Forma owns randomized response delay; Main owns discovery and assignment. Only unassigned units participate. Random delay does not prove unique binding. Timing and collision recovery remain detailed design gates.
