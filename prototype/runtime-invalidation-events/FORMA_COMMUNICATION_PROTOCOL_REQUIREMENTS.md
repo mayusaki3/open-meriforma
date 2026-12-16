@@ -174,3 +174,7 @@ Unassigned Forma generates and reports multiple indexed temporary values. Main s
 ## 28. Random discovery response delay (approved option A, 2026-12-13)
 
 Unassigned Forma waits a randomized interval after discovery request before reporting indexed temporary candidates. Established Forma does not participate. Unassigned responders retry; random delay reduces contention but does not guarantee unique binding. Timing, retry intervals, transport-specific collision detection and ambiguous assignment recovery remain open. Existing drive inhibition remains mandatory.
+
+## 29. Pre-allocation uniqueness (approved option B, 2026-12-16)
+
+Confirm unique target selection using temporary discovery identifiers before assigning a Session ID. Duplicate assignment even temporarily is prohibited. No provisional Session ID state. If uniqueness cannot be confirmed, do not assign; retry discovery or selection. Unit ID and Serial Number remain post-establishment information. Random delay and candidate-list uniqueness alone do not prove unique physical selection. Concrete uniqueness mechanism and transport verification remain open.
