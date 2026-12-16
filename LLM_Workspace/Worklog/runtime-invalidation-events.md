@@ -206,7 +206,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-13: approved option A randomized discovery response delay. 66-I §28 and 66-J §29 updated. Only unassigned Forma participate; random delay reduces contention but does not prove unique binding. Ambiguous assignment recovery and timing remain open. No implementation or tests.
 
+- 2026-12-16: approved option B pre-allocation uniqueness; duplicate Session ID assignment prohibited even temporarily, no provisional address, no assignment if uniqueness unconfirmed. 66-I §29 and 66-J §30 updated. Concrete selection mechanism remains open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design ambiguous discovery/assignment recovery and dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design pre-allocation unique target selection and dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
