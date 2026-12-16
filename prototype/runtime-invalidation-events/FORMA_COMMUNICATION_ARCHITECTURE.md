@@ -182,3 +182,7 @@ Apply 66-I §27. Forma generates indexed candidates; Main selects index/value an
 ## 29. Discovery response contention (approved option A, 2026-12-13)
 
 Apply 66-I §28. Forma owns randomized response delay; Main owns discovery and assignment. Only unassigned units participate. Random delay does not prove unique binding. Timing and collision recovery remain detailed design gates.
+
+## 30. Pre-allocation target selection (approved option B, 2026-12-16)
+
+Apply 66-I §29, superseding any earlier implication that assignment may precede uniqueness confirmation. Main confirms unique selection before assigning a Session ID; no provisional address state. Forma remains unassigned and drive-inhibited until successful allocation. Concrete selection proof remains open.
