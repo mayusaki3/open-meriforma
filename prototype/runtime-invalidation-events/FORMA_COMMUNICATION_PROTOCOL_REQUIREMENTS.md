@@ -178,3 +178,7 @@ Unassigned Forma waits a randomized interval after discovery request before repo
 ## 29. Pre-allocation uniqueness (approved option B, 2026-12-16)
 
 Confirm unique target selection using temporary discovery identifiers before assigning a Session ID. Duplicate assignment even temporarily is prohibited. No provisional Session ID state. If uniqueness cannot be confirmed, do not assign; retry discovery or selection. Unit ID and Serial Number remain post-establishment information. Random delay and candidate-list uniqueness alone do not prove unique physical selection. Concrete uniqueness mechanism and transport verification remain open.
+
+## 30. Structural uniqueness requirement (approved option B, 2026-12-17)
+
+Under normal operation, Session ID assignment must be structurally exclusive even when all temporary random candidates coincide. Random candidates and randomized delay remain discovery efficiency mechanisms, not proof of uniqueness. No assignment when exclusive selection cannot be established. Define transport/hardware assumptions and verify the mechanism before implementation; no specific mechanism selected.
