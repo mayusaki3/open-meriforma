@@ -190,3 +190,7 @@ Apply 66-I §29, superseding any earlier implication that assignment may precede
 ## 31. Structural allocation exclusivity (approved option B, 2026-12-17)
 
 Apply 66-I §30. Allocation must rely on a structurally exclusive selection mechanism, not collision probability. Transport/hardware selection and its normal-operation assumptions remain open. Preserve post-establishment Unit ID/Serial Number acquisition and no provisional Session ID.
+
+## 32. Bootstrap identifier storage (approved option A, 2026-12-18)
+
+Apply 66-I §31. Forma retains a unique bootstrap identifier independently of volatile Session ID. Storage implementation is hardware-specific; MCU UID is optional, ROM or provisioned nonvolatile storage is acceptable. Main selects the target using the unique identifier before allocation. No mandatory MCU-native UID feature.
