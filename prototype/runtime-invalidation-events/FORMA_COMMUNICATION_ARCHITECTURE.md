@@ -186,3 +186,7 @@ Apply 66-I §28. Forma owns randomized response delay; Main owns discovery and a
 ## 30. Pre-allocation target selection (approved option B, 2026-12-16)
 
 Apply 66-I §29, superseding any earlier implication that assignment may precede uniqueness confirmation. Main confirms unique selection before assigning a Session ID; no provisional address state. Forma remains unassigned and drive-inhibited until successful allocation. Concrete selection proof remains open.
+
+## 31. Structural allocation exclusivity (approved option B, 2026-12-17)
+
+Apply 66-I §30. Allocation must rely on a structurally exclusive selection mechanism, not collision probability. Transport/hardware selection and its normal-operation assumptions remain open. Preserve post-establishment Unit ID/Serial Number acquisition and no provisional Session ID.
