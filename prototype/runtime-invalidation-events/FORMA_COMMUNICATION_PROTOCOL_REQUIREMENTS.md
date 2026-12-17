@@ -182,3 +182,7 @@ Confirm unique target selection using temporary discovery identifiers before ass
 ## 30. Structural uniqueness requirement (approved option B, 2026-12-17)
 
 Under normal operation, Session ID assignment must be structurally exclusive even when all temporary random candidates coincide. Random candidates and randomized delay remain discovery efficiency mechanisms, not proof of uniqueness. No assignment when exclusive selection cannot be established. Define transport/hardware assumptions and verify the mechanism before implementation; no specific mechanism selected.
+
+## 31. Bootstrap unique identifier (approved option A, 2026-12-18)
+
+Use a unique per-Forma bootstrap identifier for structurally exclusive selection before Session ID allocation. MCU-native UID is not required; ROM, OTP or provisioned nonvolatile storage are permitted. Uniqueness must be guaranteed within the supported connection domain by the identifier provisioning scheme. Unit ID and Serial Number remain post-establishment information. Bootstrap identifier format, provisioning and discovery transport details remain open. Reassess the need for random candidate lists; no removal approved yet.
