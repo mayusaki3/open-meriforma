@@ -214,7 +214,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-18: approved removal of temporary candidate lists/indices/regeneration; retain randomized delay and unique bootstrap identifier. Duplicate identifier detection and safety stop required; human correction of provisioning errors, no automatic rewriting. 66-I §32 and 66-J §33 updated. Detection capability, stop scope and recovery remain open. No implementation or tests.
 
+- 2026-12-18: approved duplicate bootstrap identifier fault isolation: count same-identifier responses and compare existing allocations; block all duplicate unassigned units, preserve established session and block newcomer on hot attachment. Local inhibition only; existing machine safety handles dependencies. Human correction. 66-I §33 and 66-J §34 updated. Retransmission discrimination and identical simultaneous-frame detection remain mandatory transport verification gates. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design duplicate bootstrap identifier detection, stop scope and recovery, then dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design duplicate detection verification and recovery after human correction, then dynamic address assignment, then reuse/reassignment, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
