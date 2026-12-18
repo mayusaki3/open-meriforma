@@ -186,3 +186,7 @@ Under normal operation, Session ID assignment must be structurally exclusive eve
 ## 31. Bootstrap unique identifier (approved option A, 2026-12-18)
 
 Use a unique per-Forma bootstrap identifier for structurally exclusive selection before Session ID allocation. MCU-native UID is not required; ROM, OTP or provisioned nonvolatile storage are permitted. Uniqueness must be guaranteed within the supported connection domain by the identifier provisioning scheme. Unit ID and Serial Number remain post-establishment information. Bootstrap identifier format, provisioning and discovery transport details remain open. Reassess the need for random candidate lists; no removal approved yet.
+
+## 32. Bootstrap identifier simplification and duplicate fault (approved 2026-12-18)
+
+Remove multiple temporary discovery candidates, candidate indices and candidate regeneration from the basic discovery design, superseding §27 and related candidate references. Retain randomized response delay and discovery triggers. Use the unique bootstrap identifier for target selection. Duplicate bootstrap identifiers are provisioning faults requiring detection and a safety-stop mechanism; do not assign an ambiguous target. Human operators are responsible for correcting provisioning errors; no automatic identifier rewriting or reissuance. Detection mechanism, stop scope and recovery procedure remain open. Identical simultaneous responses on a shared bus cannot by themselves prove absence of duplicates; transport-specific detection capability must be verified.
