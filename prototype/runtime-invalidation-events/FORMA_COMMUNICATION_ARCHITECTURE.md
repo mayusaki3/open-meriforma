@@ -194,3 +194,7 @@ Apply 66-I §30. Allocation must rely on a structurally exclusive selection mech
 ## 32. Bootstrap identifier storage (approved option A, 2026-12-18)
 
 Apply 66-I §31. Forma retains a unique bootstrap identifier independently of volatile Session ID. Storage implementation is hardware-specific; MCU UID is optional, ROM or provisioned nonvolatile storage is acceptable. Main selects the target using the unique identifier before allocation. No mandatory MCU-native UID feature.
+
+## 33. Simplified discovery and duplicate fault responsibility (approved 2026-12-18)
+
+Apply 66-I §32, superseding §28 candidate-list selection. Main selects by bootstrap identifier; Forma retains randomized response delay. System must detect duplicate identifiers and provide safety stop; human operators correct provisioning faults. No automatic identifier repair. Detection, stop scope and recovery details remain open.
