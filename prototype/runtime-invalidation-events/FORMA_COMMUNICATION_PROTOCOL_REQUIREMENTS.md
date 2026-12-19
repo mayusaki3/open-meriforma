@@ -198,3 +198,7 @@ Detect duplicates by counting responses per bootstrap identifier within discover
 ## 34. Duplicate identifier recovery (approved option A, 2026-12-19)
 
 The operator disconnects the affected Forma, checks and corrects the provisioning fault, and reconnects it. Reuse normal discovery and common initialization; no dedicated fault-clear command or mandatory periodic recovery scan. Recheck duplicate status before assignment; unresolved duplicates remain inhibited. Preserve existing sessions of unaffected units and require fresh operation authorization. Transport-specific duplicate detection verification remains mandatory.
+
+## 35. Dynamic Session ID allocation (approved option A, 2026-12-19)
+
+Main assigns the lowest available Session ID to an exclusively selected unassigned Forma. Exclude reserved, allocated, and not-yet-safely-released addresses. Preserve existing allocations on attachment or removal. No allocation cursor or historical allocation ledger is required. If no eligible address exists, prohibit new assignment. Keep allocation state volatile. Reuse requires the previously approved session termination, authorization invalidation and communication ordering boundary. Release procedure, address space and wire details remain open.
