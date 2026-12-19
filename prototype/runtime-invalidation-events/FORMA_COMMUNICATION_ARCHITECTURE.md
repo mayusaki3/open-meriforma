@@ -202,3 +202,7 @@ Apply 66-I §32, superseding §28 candidate-list selection. Main selects by boot
 ## 34. Duplicate identifier fault isolation (approved 2026-12-18)
 
 Apply 66-I §33. Main counts discovery responses by bootstrap identifier and checks existing allocations. Block all duplicate unassigned targets; retain established session on hot attachment and block the newcomer. Duplicate-specific inhibition is local to affected units; existing safety control handles dependencies. Verify response counting, retransmission discrimination and simultaneous identical-frame detection for selected transport. Human correction only.
+
+## 35. Duplicate fault recovery (approved option A, 2026-12-19)
+
+Apply 66-I §34. Operator disconnect/check/correct/reconnect uses the ordinary attachment and initialization path. No dedicated recovery protocol. Main rechecks uniqueness before allocation; unaffected established sessions remain intact. No automatic restoration of drive authorization.
