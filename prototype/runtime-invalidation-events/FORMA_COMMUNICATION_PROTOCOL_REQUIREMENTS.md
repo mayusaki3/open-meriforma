@@ -194,3 +194,7 @@ Remove multiple temporary discovery candidates, candidate indices and candidate 
 ## 33. Duplicate bootstrap identifier handling (approved 2026-12-18)
 
 Detect duplicates by counting responses per bootstrap identifier within discovery and comparing against existing allocations. Retransmissions must not be mistaken for distinct responders. At startup or among unassigned responders, prohibit assignment to all units sharing a duplicate identifier. On hot attachment, preserve the established session and prohibit assignment to the newly attached duplicate. Duplicate-specific stop scope is limited to affected units; existing machine safety control handles dependent hazards. Human operators correct provisioning faults. Identical simultaneous frames may be indistinguishable; transport-specific detection and retransmission discrimination are mandatory verification gates. No assignment when exclusive selection is unconfirmed.
+
+## 34. Duplicate identifier recovery (approved option A, 2026-12-19)
+
+The operator disconnects the affected Forma, checks and corrects the provisioning fault, and reconnects it. Reuse normal discovery and common initialization; no dedicated fault-clear command or mandatory periodic recovery scan. Recheck duplicate status before assignment; unresolved duplicates remain inhibited. Preserve existing sessions of unaffected units and require fresh operation authorization. Transport-specific duplicate detection verification remains mandatory.
