@@ -206,3 +206,7 @@ Apply 66-I §33. Main counts discovery responses by bootstrap identifier and che
 ## 35. Duplicate fault recovery (approved option A, 2026-12-19)
 
 Apply 66-I §34. Operator disconnect/check/correct/reconnect uses the ordinary attachment and initialization path. No dedicated recovery protocol. Main rechecks uniqueness before allocation; unaffected established sessions remain intact. No automatic restoration of drive authorization.
+
+## 36. Lowest available address allocation (approved option A, 2026-12-19)
+
+Apply 66-I §35. Main selects the lowest eligible free Session ID from its volatile allocation state, excluding reserved, allocated and pending-release addresses. Allocation must be exclusive. Existing sessions are not renumbered on attachment or removal. Exhaustion leaves the newcomer unassigned and inhibited. No allocation cursor or historical allocation ledger. Release and reuse boundary verification remain mandatory.
