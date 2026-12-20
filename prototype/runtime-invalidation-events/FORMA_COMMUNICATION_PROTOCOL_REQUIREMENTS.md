@@ -206,3 +206,7 @@ Main assigns the lowest available Session ID to an exclusively selected unassign
 ## 36. Automatic Session ID release (approved option A, 2026-12-20)
 
 After communication timeout, Main automatically releases the Session ID only after old-session termination and verified safe reuse conditions, including invalidation of old authorizations and requests and the communication ordering boundary. Timeout alone is insufficient. Ensure the former Forma cannot resume communication using the old binding. Hold the address unavailable if the boundary cannot be established. Reconnection uses ordinary discovery and allocation without restoring old authorization. Other allocations remain unchanged. No dedicated operator release action. Transport-specific release evidence remains a verification gate.
+
+## 37. Fixed address ranges by destination type (approved option A, 2026-12-21)
+
+Use one common address space with fixed ranges by destination type. Main Controller and broadcast use reserved fixed values; individual Forma and groups use separate dedicated ranges. The address value identifies the destination type without a separate type field. Preserve lowest eligible free address allocation for individual Forma. Maximum supported counts, numeric ranges, group allocation details, reserved bootstrap values and address width remain open.
