@@ -202,3 +202,7 @@ The operator disconnects the affected Forma, checks and corrects the provisionin
 ## 35. Dynamic Session ID allocation (approved option A, 2026-12-19)
 
 Main assigns the lowest available Session ID to an exclusively selected unassigned Forma. Exclude reserved, allocated, and not-yet-safely-released addresses. Preserve existing allocations on attachment or removal. No allocation cursor or historical allocation ledger is required. If no eligible address exists, prohibit new assignment. Keep allocation state volatile. Reuse requires the previously approved session termination, authorization invalidation and communication ordering boundary. Release procedure, address space and wire details remain open.
+
+## 36. Automatic Session ID release (approved option A, 2026-12-20)
+
+After communication timeout, Main automatically releases the Session ID only after old-session termination and verified safe reuse conditions, including invalidation of old authorizations and requests and the communication ordering boundary. Timeout alone is insufficient. Ensure the former Forma cannot resume communication using the old binding. Hold the address unavailable if the boundary cannot be established. Reconnection uses ordinary discovery and allocation without restoring old authorization. Other allocations remain unchanged. No dedicated operator release action. Transport-specific release evidence remains a verification gate.
