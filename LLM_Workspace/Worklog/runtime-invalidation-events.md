@@ -220,7 +220,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-19: approved option A lowest eligible free Session ID allocation; preserve existing allocations, exclude reserved/allocated/pending-release addresses, no cursor/history, volatile state, exhaustion denies assignment. 66-I §35 and 66-J §36 updated. Release/reuse procedure remains open. No implementation or tests.
 
+- 2026-12-20: approved option A automatic Session ID release after timeout and verified termination/safe reuse boundary; hold unavailable until safe, ordinary reconnection, no old authorization restoration, no renumbering. 66-I §36 and 66-J §37 updated. Transport-specific evidence remains open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design release/reuse and reassignment; retain duplicate detection as mandatory transport verification gate, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design address space and logical destination mapping; retain release/reuse and duplicate detection as mandatory transport verification gates, address space and wire/resource/timing details. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
