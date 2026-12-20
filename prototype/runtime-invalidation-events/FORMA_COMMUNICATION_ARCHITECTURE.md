@@ -210,3 +210,7 @@ Apply 66-I §34. Operator disconnect/check/correct/reconnect uses the ordinary a
 ## 36. Lowest available address allocation (approved option A, 2026-12-19)
 
 Apply 66-I §35. Main selects the lowest eligible free Session ID from its volatile allocation state, excluding reserved, allocated and pending-release addresses. Allocation must be exclusive. Existing sessions are not renumbered on attachment or removal. Exhaustion leaves the newcomer unassigned and inhibited. No allocation cursor or historical allocation ledger. Release and reuse boundary verification remain mandatory.
+
+## 37. Automatic address release (approved option A, 2026-12-20)
+
+Apply 66-I §36. Main retains a timed-out address as unavailable until termination and safe reuse conditions are verified. Then return it to the eligible free pool automatically. Reconnection follows ordinary discovery and initialization; no old authorization restoration or renumbering of other sessions. No dedicated operator release action. Concrete transport boundary evidence remains open.
