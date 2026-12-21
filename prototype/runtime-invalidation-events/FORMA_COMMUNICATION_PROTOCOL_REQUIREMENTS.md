@@ -210,3 +210,7 @@ After communication timeout, Main automatically releases the Session ID only aft
 ## 37. Fixed address ranges by destination type (approved option A, 2026-12-21)
 
 Use one common address space with fixed ranges by destination type. Main Controller and broadcast use reserved fixed values; individual Forma and groups use separate dedicated ranges. The address value identifies the destination type without a separate type field. Preserve lowest eligible free address allocation for individual Forma. Maximum supported counts, numeric ranges, group allocation details, reserved bootstrap values and address width remain open.
+
+## 38. Eight-bit communication address (approved option A, 2026-12-22)
+
+Use an 8-bit common communication address space (256 values), including Session IDs, with fixed destination-type ranges per §37. Address capacity is distinct from achievable simultaneous control capacity, which depends on transport bandwidth, control period and processing resources. Exact range allocation and reserved values remain open; the illustrative 192 individual / 48 group / 16 other split is not yet normative.
