@@ -218,3 +218,7 @@ Apply 66-I §36. Main retains a timed-out address as unavailable until terminati
 ## 38. Destination address partition (approved option A, 2026-12-21)
 
 Apply 66-I §37. Partition the common address space into fixed destination-type ranges for Main, individual Forma, groups and broadcast. Decode destination type from the address value; no separate type field. Individual allocation remains lowest eligible free within its range. Numeric layout, capacity and group allocation remain open.
+
+## 39. Eight-bit address representation (approved option A, 2026-12-22)
+
+Apply 66-I §38. Represent communication addresses including Session IDs as one byte, with destination type encoded by fixed ranges rather than a separate field. Exact ranges and reserved values remain open. Address capacity does not establish physical bus or real-time control capacity.
