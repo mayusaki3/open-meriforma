@@ -224,7 +224,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-21: approved option A fixed destination-type ranges in common address space; fixed Main/broadcast, dedicated individual/group ranges, no separate type field. 66-I §37 and 66-J §38 updated. Capacity, numeric layout and group allocation remain open. No implementation or tests.
 
+- 2026-12-22: approved option A eight-bit common communication addresses (256 values); exact partition remains open, address capacity distinct from actual control capacity. 66-I §38 and 66-J §39 updated. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: determine maximum supported individual/group counts and numeric address layout, then group allocation and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: determine numeric address layout and reserved values within eight-bit space, then group allocation and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
