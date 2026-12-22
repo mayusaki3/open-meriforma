@@ -222,3 +222,7 @@ Apply 66-I §37. Partition the common address space into fixed destination-type 
 ## 39. Eight-bit address representation (approved option A, 2026-12-22)
 
 Apply 66-I §38. Represent communication addresses including Session IDs as one byte, with destination type encoded by fixed ranges rather than a separate field. Exact ranges and reserved values remain open. Address capacity does not establish physical bus or real-time control capacity.
+
+## 40. Numeric address partition (approved option A, 2026-12-22)
+
+Apply 66-I §39: 0x00 bootstrap unassigned, 0x01 Main, 0x02 broadcast, 0x03–0x0F reserved, 0x10–0xCF individual Forma, 0xD0–0xFF groups. Individual allocation selects the lowest eligible free address within its range. Group allocation lifecycle remains open.
