@@ -214,3 +214,7 @@ Use one common address space with fixed ranges by destination type. Main Control
 ## 38. Eight-bit communication address (approved option A, 2026-12-22)
 
 Use an 8-bit common communication address space (256 values), including Session IDs, with fixed destination-type ranges per §37. Address capacity is distinct from achievable simultaneous control capacity, which depends on transport bandwidth, control period and processing resources. Exact range allocation and reserved values remain open; the illustrative 192 individual / 48 group / 16 other split is not yet normative.
+
+## 39. Numeric address allocation (approved option A, 2026-12-22)
+
+Assign 0x00 to unassigned Forma bootstrap traffic only (not an established Session ID), 0x01 to Main, 0x02 to broadcast, 0x03–0x0F reserved, 0x10–0xCF to individual Forma (192), and 0xD0–0xFF to groups (48). Reserved values are unavailable for normal communication. Group allocation lifecycle remains open. Address capacity is not guaranteed real-time control capacity.
