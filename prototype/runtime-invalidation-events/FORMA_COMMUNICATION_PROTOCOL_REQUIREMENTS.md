@@ -222,3 +222,7 @@ Assign 0x00 to unassigned Forma bootstrap traffic only (not an established Sessi
 ## 40. Dynamic group address allocation (approved option A, 2026-12-23)
 
 Main assigns the lowest eligible free group address within 0xD0–0xFF. Group definitions are independent of volatile communication addresses; saving a group definition does not persist its allocated address. Group creation and deletion do not renumber individual Forma sessions. Share allocation management with individual addresses where applicable. Group establishment, membership changes, release and safe reuse remain subject to existing reconciliation and ordering requirements; detailed lifecycle remains open.
+
+## 41. Group membership changes (approved option A, 2026-12-23)
+
+Preserve the group address when adding, removing or replacing members. Reuse existing membership update and reconciliation mechanisms. Invalidate operation authorizations for the old group composition and verify the communication ordering boundary so old requests cannot apply to the new composition. Permit fresh authorization only after confirmation of the new composition. Delete the group address binding only upon group deletion and verified safe release. Individual addresses and unrelated group addresses remain unchanged. Existing safety dependencies remain applicable.
