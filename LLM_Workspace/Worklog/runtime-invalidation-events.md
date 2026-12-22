@@ -228,7 +228,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-22: approved option A numeric address partition: 0x00 bootstrap, 0x01 Main, 0x02 broadcast, 0x03–0x0F reserved, 0x10–0xCF individual (192), 0xD0–0xFF group (48). 66-I §39 and 66-J §40 updated. Group allocation lifecycle remains open. No implementation or tests.
 
+- 2026-12-23: approved option A dynamic group address allocation, lowest eligible free 0xD0–0xFF, volatile bindings separate from group definitions, no individual renumbering. 66-I §40 and 66-J §41 updated. Group establishment, membership changes and release remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design group allocation lifecycle and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design group establishment and membership/release lifecycle and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
