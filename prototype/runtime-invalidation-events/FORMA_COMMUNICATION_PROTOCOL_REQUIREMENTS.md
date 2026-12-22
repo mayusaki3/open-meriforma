@@ -218,3 +218,7 @@ Use an 8-bit common communication address space (256 values), including Session 
 ## 39. Numeric address allocation (approved option A, 2026-12-22)
 
 Assign 0x00 to unassigned Forma bootstrap traffic only (not an established Session ID), 0x01 to Main, 0x02 to broadcast, 0x03–0x0F reserved, 0x10–0xCF to individual Forma (192), and 0xD0–0xFF to groups (48). Reserved values are unavailable for normal communication. Group allocation lifecycle remains open. Address capacity is not guaranteed real-time control capacity.
+
+## 40. Dynamic group address allocation (approved option A, 2026-12-23)
+
+Main assigns the lowest eligible free group address within 0xD0–0xFF. Group definitions are independent of volatile communication addresses; saving a group definition does not persist its allocated address. Group creation and deletion do not renumber individual Forma sessions. Share allocation management with individual addresses where applicable. Group establishment, membership changes, release and safe reuse remain subject to existing reconciliation and ordering requirements; detailed lifecycle remains open.
