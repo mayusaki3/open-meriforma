@@ -226,3 +226,7 @@ Apply 66-I §38. Represent communication addresses including Session IDs as one 
 ## 40. Numeric address partition (approved option A, 2026-12-22)
 
 Apply 66-I §39: 0x00 bootstrap unassigned, 0x01 Main, 0x02 broadcast, 0x03–0x0F reserved, 0x10–0xCF individual Forma, 0xD0–0xFF groups. Individual allocation selects the lowest eligible free address within its range. Group allocation lifecycle remains open.
+
+## 41. Dynamic group address management (approved option A, 2026-12-23)
+
+Apply 66-I §40. Main allocates the lowest eligible free group address in 0xD0–0xFF, independently of individual allocations. Reuse allocation management where applicable. Keep group address bindings volatile and separate from saved group definitions. Group creation/deletion does not renumber individual Forma. Group lifecycle details remain open.
