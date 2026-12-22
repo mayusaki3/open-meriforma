@@ -230,3 +230,7 @@ Apply 66-I §39: 0x00 bootstrap unassigned, 0x01 Main, 0x02 broadcast, 0x03–0x
 ## 41. Dynamic group address management (approved option A, 2026-12-23)
 
 Apply 66-I §40. Main allocates the lowest eligible free group address in 0xD0–0xFF, independently of individual allocations. Reuse allocation management where applicable. Keep group address bindings volatile and separate from saved group definitions. Group creation/deletion does not renumber individual Forma. Group lifecycle details remain open.
+
+## 42. Stable group address across membership changes (approved option A, 2026-12-23)
+
+Apply 66-I §41. Main retains the group address across membership updates, invalidates old group authorizations, establishes the ordering boundary and reconciles membership before fresh authorization. Reuse existing reconciliation and session lifecycle mechanisms. Release the address upon group deletion only after safe release conditions are verified. Do not renumber individual or unrelated group addresses.
