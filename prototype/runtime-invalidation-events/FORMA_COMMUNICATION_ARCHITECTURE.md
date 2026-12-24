@@ -234,3 +234,7 @@ Apply 66-I §40. Main allocates the lowest eligible free group address in 0xD0�
 ## 42. Stable group address across membership changes (approved option A, 2026-12-23)
 
 Apply 66-I §41. Main retains the group address across membership updates, invalidates old group authorizations, establishes the ordering boundary and reconciles membership before fresh authorization. Reuse existing reconciliation and session lifecycle mechanisms. Release the address upon group deletion only after safe release conditions are verified. Do not renumber individual or unrelated group addresses.
+
+## 43. Group address lifetime management (approved option A, 2026-12-24)
+
+Apply 66-I §42. Main binds a group address at runtime registration and retains it across zero connected members and reconnection. Deregistration initiates safe release; the address remains unavailable until release conditions are verified. Keep address binding independent of operational readiness and authorization. No dedicated operator address allocation action. Volatile bindings are discarded at power-off.
