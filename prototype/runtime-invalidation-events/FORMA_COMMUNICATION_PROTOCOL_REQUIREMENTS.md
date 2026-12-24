@@ -230,7 +230,3 @@ Preserve the group address when adding, removing or replacing members. Reuse exi
 ## 42. Group address lifetime (approved option A, 2026-12-24)
 
 Allocate the lowest eligible free group address upon registration of a group definition in the runtime. Retain the address even when no member Forma is connected. Release upon runtime deregistration only after verified safe release conditions. Address allocation is independent of operational readiness and authorization. No dedicated operator address management or group activation/deactivation action is required for allocation. Volatile bindings are discarded at power-off. Existing membership reconciliation and safety requirements remain applicable.
-
-## 42. Group address registration lifecycle (approved option A, 2026-12-24)
-
-Allocate the lowest eligible free group address when a group definition is registered in the runtime. Retain the binding regardless of connected member count, including zero. Release only upon runtime deregistration and verified safe release conditions. Discard volatile bindings on power-off. Address allocation is independent of operational readiness and authorization. No dedicated operator address activation or deactivation action is required.
