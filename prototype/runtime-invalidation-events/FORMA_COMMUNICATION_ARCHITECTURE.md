@@ -238,11 +238,3 @@ Apply 66-I §41. Main retains the group address across membership updates, inval
 ## 43. Group address lifetime management (approved option A, 2026-12-24)
 
 Apply 66-I §42. Main binds a group address at runtime registration and retains it across zero connected members and reconnection. Deregistration initiates safe release; the address remains unavailable until release conditions are verified. Keep address binding independent of operational readiness and authorization. No dedicated operator address allocation action. Volatile bindings are discarded at power-off.
-
-## 43. Group registration and address lifetime (approved option A, 2026-12-24)
-
-Apply 66-I §42. Main binds a group address on runtime registration and retains it across member connection, disconnection and replacement, including zero connected members. Deregistration initiates safe release. Keep bindings volatile and separate from readiness and authorization. No dedicated operator address activation or deactivation action.
-
-## 43. Group registration-bound address lifetime (approved option A, 2026-12-24)
-
-Apply 66-I §42. Main binds the group address to runtime registration rather than member connectivity. Retain it across zero connected members and reconnection. Deregistration initiates safe release; power-off discards volatile bindings. Keep operational readiness and authorization separate from allocation.
