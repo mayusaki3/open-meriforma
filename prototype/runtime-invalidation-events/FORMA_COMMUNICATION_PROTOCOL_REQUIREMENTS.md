@@ -230,3 +230,7 @@ Preserve the group address when adding, removing or replacing members. Reuse exi
 ## 42. Group address lifetime (approved option A, 2026-12-24)
 
 Allocate the lowest eligible free group address upon registration of a group definition in the runtime. Retain the address even when no member Forma is connected. Release upon runtime deregistration only after verified safe release conditions. Address allocation is independent of operational readiness and authorization. No dedicated operator address management or group activation/deactivation action is required for allocation. Volatile bindings are discarded at power-off. Existing membership reconciliation and safety requirements remain applicable.
+
+## 43. Full group membership notification (approved option B, 2026-12-25)
+
+Main notifies each affected Forma of its complete current group membership using a 48-bit (6-byte) bitmap covering 0xD0–0xFF. Reuse the same representation for initialization, membership changes, reconnection and shared state reconciliation. No differential membership tracking or dedicated synchronization protocol is required. Preserve ordering, confirmation, grant invalidation and fresh authorization requirements. Exact bit ordering and wire encoding remain open.
