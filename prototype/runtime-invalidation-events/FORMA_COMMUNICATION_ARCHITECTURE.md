@@ -238,3 +238,7 @@ Apply 66-I §41. Main retains the group address across membership updates, inval
 ## 43. Group address lifetime management (approved option A, 2026-12-24)
 
 Apply 66-I §42. Main binds a group address at runtime registration and retains it across zero connected members and reconnection. Deregistration initiates safe release; the address remains unavailable until release conditions are verified. Keep address binding independent of operational readiness and authorization. No dedicated operator address allocation action. Volatile bindings are discarded at power-off.
+
+## 44. Full group membership representation (approved option B, 2026-12-25)
+
+Apply 66-I §43. Main supplies each affected Forma its complete current membership as a 6-byte bitmap. Reuse shared reconciliation and confirmation mechanisms. Membership updates do not grant operation authorization. Exact bit ordering and wire encoding remain open.
