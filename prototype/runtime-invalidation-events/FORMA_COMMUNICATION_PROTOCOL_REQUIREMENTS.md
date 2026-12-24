@@ -226,3 +226,7 @@ Main assigns the lowest eligible free group address within 0xD0–0xFF. Group de
 ## 41. Group membership changes (approved option A, 2026-12-23)
 
 Preserve the group address when adding, removing or replacing members. Reuse existing membership update and reconciliation mechanisms. Invalidate operation authorizations for the old group composition and verify the communication ordering boundary so old requests cannot apply to the new composition. Permit fresh authorization only after confirmation of the new composition. Delete the group address binding only upon group deletion and verified safe release. Individual addresses and unrelated group addresses remain unchanged. Existing safety dependencies remain applicable.
+
+## 42. Group address lifetime (approved option A, 2026-12-24)
+
+Allocate the lowest eligible free group address upon registration of a group definition in the runtime. Retain the address even when no member Forma is connected. Release upon runtime deregistration only after verified safe release conditions. Address allocation is independent of operational readiness and authorization. No dedicated operator address management or group activation/deactivation action is required for allocation. Volatile bindings are discarded at power-off. Existing membership reconciliation and safety requirements remain applicable.
