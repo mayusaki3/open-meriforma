@@ -232,7 +232,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-23: approved option A stable group address across member addition/removal/replacement; invalidate old group authorization, verify ordering boundary, reconcile new membership before fresh authorization. Release on group deletion after safe release; no individual or unrelated group renumbering. 66-I §41 and 66-J §42 updated. No implementation or tests.
 
+- 2026-12-24: approved option A group address lifetime tied to runtime registration/deregistration; retain with zero connected members, safe release on deregistration, independent of readiness and authorization, volatile bindings. 66-I §42 and 66-J §43 updated. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design group establishment and deletion confirmation, including unavailable members and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design group membership establishment and safe deletion confirmation, including unavailable members and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
