@@ -236,7 +236,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-25: approved option B full group membership notification using a 48-bit (6-byte) bitmap per affected Forma; reuse initialization/reconnection/reconciliation representation. 66-I §43 and 66-J §44 updated. Bit ordering, confirmation and safe deletion details remain open. No implementation or tests.
 
+- 2026-12-26: approved option A result-only membership acknowledgement via common correlated response after validated application; no bitmap echo. 66-I §44 and 66-J §45 updated. Bit ordering and safe deletion remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design group membership confirmation and safe deletion, including unavailable members and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design safe group deletion and reuse, including unavailable members and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
