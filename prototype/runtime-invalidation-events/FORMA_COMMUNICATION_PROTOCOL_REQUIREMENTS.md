@@ -234,3 +234,7 @@ Allocate the lowest eligible free group address upon registration of a group def
 ## 43. Full group membership notification (approved option B, 2026-12-25)
 
 Main notifies each affected Forma of its complete current group membership using a 48-bit (6-byte) bitmap covering 0xD0–0xFF. Reuse the same representation for initialization, membership changes, reconnection and shared state reconciliation. No differential membership tracking or dedicated synchronization protocol is required. Preserve ordering, confirmation, grant invalidation and fresh authorization requirements. Exact bit ordering and wire encoding remain open.
+
+## 44. Group membership update acknowledgement (approved option A, 2026-12-26)
+
+Forma returns only the update result (success or failure) using the common response mechanism, without echoing the membership bitmap. Success means validated application of the notified membership, not mere receipt. Preserve response correlation, ordering, reconciliation and authorization restrictions. Exact bitmap bit ordering remains open.
