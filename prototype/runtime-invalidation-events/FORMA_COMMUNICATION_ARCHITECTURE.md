@@ -242,3 +242,7 @@ Apply 66-I §42. Main binds a group address at runtime registration and retains 
 ## 44. Full group membership representation (approved option B, 2026-12-25)
 
 Apply 66-I §43. Main supplies each affected Forma its complete current membership as a 6-byte bitmap. Reuse shared reconciliation and confirmation mechanisms. Membership updates do not grant operation authorization. Exact bit ordering and wire encoding remain open.
+
+## 45. Group membership update response (approved option A, 2026-12-26)
+
+Apply 66-I §44. Use the common correlated result response after validated application of the full membership bitmap; no bitmap echo or dedicated response format. Preserve existing ordering and reconciliation requirements.
