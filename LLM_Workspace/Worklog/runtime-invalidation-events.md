@@ -238,7 +238,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-26: approved option A result-only membership acknowledgement via common correlated response after validated application; no bitmap echo. 66-I §44 and 66-J §45 updated. Bit ordering and safe deletion remain open. No implementation or tests.
 
+- 2026-12-27: approved option B safe group address release after successful membership update or verified safe individual session termination for every former member, plus invalidation and ordering boundary. Timeout alone insufficient; retain pending-release address. 66-I §45 and 66-J §46 updated. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design safe group deletion and reuse, including unavailable members and wire/resource/timing details; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design wire/resource/timing details, including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
