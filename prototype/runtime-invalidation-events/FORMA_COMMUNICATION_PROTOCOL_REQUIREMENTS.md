@@ -238,3 +238,7 @@ Main notifies each affected Forma of its complete current group membership using
 ## 44. Group membership update acknowledgement (approved option A, 2026-12-26)
 
 Forma returns only the update result (success or failure) using the common response mechanism, without echoing the membership bitmap. Success means validated application of the notified membership, not mere receipt. Preserve response correlation, ordering, reconciliation and authorization restrictions. Exact bitmap bit ordering remains open.
+
+## 45. Safe group address release (approved option B, 2026-12-27)
+
+On group deregistration, require each former member's successful application of updated membership or verified safe termination of its individual session. Invalidate old group authorizations and requests and establish the communication ordering boundary before release. Timeout alone is insufficient. Retain the address unavailable while any required evidence is missing. Reuse individual session termination and ordinary reconciliation; no dedicated group deletion timeout mechanism.
