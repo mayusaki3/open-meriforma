@@ -246,3 +246,7 @@ Apply 66-I §43. Main supplies each affected Forma its complete current membersh
 ## 45. Group membership update response (approved option A, 2026-12-26)
 
 Apply 66-I §44. Use the common correlated result response after validated application of the full membership bitmap; no bitmap echo or dedicated response format. Preserve existing ordering and reconciliation requirements.
+
+## 46. Group address release with unavailable members (approved option B, 2026-12-27)
+
+Apply 66-I §45. Main tracks successful membership update or verified safe individual session termination for each former member. Release only after all required evidence and ordering boundaries are established; otherwise retain pending-release state. Reuse existing session lifecycle mechanisms.
