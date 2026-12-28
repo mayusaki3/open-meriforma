@@ -254,3 +254,7 @@ Apply 66-I §45. Main tracks successful membership update or verified safe indiv
 ## 47. Logical protocol and transport mapping boundary (approved option C, 2026-12-28)
 
 Apply 66-I §46. Separate common logical addressing, session, command/response, sequence/request correlation and authorization semantics from transport-specific wire representation. Transport mappings must preserve common safety and ordering invariants and provide verification evidence. Physical transport selection and concrete encoding remain open.
+
+## 48. Minimal common header and type-specific fields (approved option B, 2026-12-29)
+
+Apply 66-I §47. Use source, destination and message type as common logical fields, with type-specific mandatory extensions. Transport mappings may optimize representation while preserving all required semantics, including original logical scope on individual retries. No separate Session ID field.
