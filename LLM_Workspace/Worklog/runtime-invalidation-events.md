@@ -240,7 +240,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-27: approved option B safe group address release after successful membership update or verified safe individual session termination for every former member, plus invalidation and ordering boundary. Timeout alone insufficient; retain pending-release address. 66-I §45 and 66-J §46 updated. No implementation or tests.
 
+- 2026-12-28: approved option C transport-independent logical protocol and transport-specific mapping; preserve common semantics, safety, ordering and duplicate detection. CAN-FD remains a candidate. 66-I §46 and 66-J §47 updated. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design wire/resource/timing details, including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design common logical packet fields and message classes, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
