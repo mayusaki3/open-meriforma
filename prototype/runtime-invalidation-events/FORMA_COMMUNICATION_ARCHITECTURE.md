@@ -250,3 +250,7 @@ Apply 66-I §44. Use the common correlated result response after validated appli
 ## 46. Group address release with unavailable members (approved option B, 2026-12-27)
 
 Apply 66-I §45. Main tracks successful membership update or verified safe individual session termination for each former member. Release only after all required evidence and ordering boundaries are established; otherwise retain pending-release state. Reuse existing session lifecycle mechanisms.
+
+## 47. Logical protocol and transport mapping boundary (approved option C, 2026-12-28)
+
+Apply 66-I §46. Separate common logical addressing, session, command/response, sequence/request correlation and authorization semantics from transport-specific wire representation. Transport mappings must preserve common safety and ordering invariants and provide verification evidence. Physical transport selection and concrete encoding remain open.
