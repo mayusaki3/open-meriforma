@@ -244,7 +244,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-29: approved option B minimal common logical header (source, destination, message type), type-specific mandatory extensions, no independent Session ID field. 66-I §47 and 66-J §48 updated. Version representation, message classes and field widths remain open. No implementation or tests.
 
+- 2026-12-29: approved option B session-bound protocol version verification; no ordinary per-packet version, exact match required for normal operation, interoperable bootstrap/minimal maintenance on mismatch. 66-I §48 and 66-J §49 updated. Version width and maintenance encoding remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design message classes and protocol version compatibility representation, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design message classes and command organization, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
