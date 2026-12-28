@@ -246,3 +246,7 @@ On group deregistration, require each former member's successful application of 
 ## 46. Transport-independent logical protocol and transport-specific mapping (approved option C, 2026-12-28)
 
 Define common logical packet semantics independently of physical transport. Permit transport-specific encoding, framing, fragmentation/reassembly, priority mapping and transmission integrity mechanisms, provided all common protocol semantics, safety, ordering and duplicate detection requirements are preserved. No universal binary representation is mandatory. CAN-FD remains a candidate, not a selected transport.
+
+## 47. Minimal common logical header (approved option B, 2026-12-29)
+
+Use Source Address (8 bits), Destination Address (8 bits) and Message Type (width open) as the minimal common logical header. Define additional mandatory fields by message type, including sequence and request correlation wherever required. No independent Session ID field; preserve the original logical destination on individual retries. Preserve version compatibility, integrity, safety and ordering requirements. Version representation and concrete field widths remain open.
