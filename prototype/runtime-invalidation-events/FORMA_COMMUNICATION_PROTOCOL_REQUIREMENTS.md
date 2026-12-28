@@ -250,3 +250,7 @@ Define common logical packet semantics independently of physical transport. Perm
 ## 47. Minimal common logical header (approved option B, 2026-12-29)
 
 Use Source Address (8 bits), Destination Address (8 bits) and Message Type (width open) as the minimal common logical header. Define additional mandatory fields by message type, including sequence and request correlation wherever required. No independent Session ID field; preserve the original logical destination on individual retries. Preserve version compatibility, integrity, safety and ordering requirements. Version representation and concrete field widths remain open.
+
+## 48. Protocol version verification at session establishment (approved option B, 2026-12-29)
+
+Verify exact protocol version compatibility at session establishment and reestablishment, including restart and firmware update. Normal packets need no per-packet version field; interpret them only under a verified current compatible session. On mismatch prohibit normal operation and permit only minimal compatible maintenance communication. Preserve interoperable bootstrap and minimal maintenance formats. Version width and concrete maintenance encoding remain open. Supersedes the per-packet version interpretation of Sections 2–3.
