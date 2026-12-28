@@ -258,3 +258,7 @@ Apply 66-I §46. Separate common logical addressing, session, command/response, 
 ## 48. Minimal common header and type-specific fields (approved option B, 2026-12-29)
 
 Apply 66-I §47. Use source, destination and message type as common logical fields, with type-specific mandatory extensions. Transport mappings may optimize representation while preserving all required semantics, including original logical scope on individual retries. No separate Session ID field.
+
+## 49. Session-bound protocol version compatibility (approved option B, 2026-12-29)
+
+Apply 66-I §48. Bind verified protocol compatibility to the current session; omit version from ordinary packets. Reverify on establishment and reestablishment. Mismatch denies normal operation; retain interoperable bootstrap and minimal maintenance communication. No authorization follows from compatibility alone.
