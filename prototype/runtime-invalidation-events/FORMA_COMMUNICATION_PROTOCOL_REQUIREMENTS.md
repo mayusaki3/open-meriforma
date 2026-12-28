@@ -242,3 +242,7 @@ Forma returns only the update result (success or failure) using the common respo
 ## 45. Safe group address release (approved option B, 2026-12-27)
 
 On group deregistration, require each former member's successful application of updated membership or verified safe termination of its individual session. Invalidate old group authorizations and requests and establish the communication ordering boundary before release. Timeout alone is insufficient. Retain the address unavailable while any required evidence is missing. Reuse individual session termination and ordinary reconciliation; no dedicated group deletion timeout mechanism.
+
+## 46. Transport-independent logical protocol and transport-specific mapping (approved option C, 2026-12-28)
+
+Define common logical packet semantics independently of physical transport. Permit transport-specific encoding, framing, fragmentation/reassembly, priority mapping and transmission integrity mechanisms, provided all common protocol semantics, safety, ordering and duplicate detection requirements are preserved. No universal binary representation is mandatory. CAN-FD remains a candidate, not a selected transport.
