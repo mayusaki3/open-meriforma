@@ -254,3 +254,7 @@ Use Source Address (8 bits), Destination Address (8 bits) and Message Type (widt
 ## 48. Protocol version verification at session establishment (approved option B, 2026-12-29)
 
 Verify exact protocol version compatibility at session establishment and reestablishment, including restart and firmware update. Normal packets need no per-packet version field; interpret them only under a verified current compatible session. On mismatch prohibit normal operation and permit only minimal compatible maintenance communication. Preserve interoperable bootstrap and minimal maintenance formats. Version width and concrete maintenance encoding remain open. Supersedes the per-packet version interpretation of Sections 2–3.
+
+## 49. Hybrid message type and command organization (approved option C, 2026-12-30)
+
+Identify basic communication directly by Message Type (discovery, session establishment/termination, heartbeat, STOP, common response). Identify functional operations by Message Type plus Command ID (state queries, configuration, motor control, sensors, firmware update and Forma-specific functions). These categories are illustrative; exact taxonomy, identifiers and widths remain open. Preserve mandatory type-specific fields, compatibility gates and local safety checks.
