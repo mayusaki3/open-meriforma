@@ -262,3 +262,7 @@ Apply 66-I §47. Use source, destination and message type as common logical fiel
 ## 49. Session-bound protocol version compatibility (approved option B, 2026-12-29)
 
 Apply 66-I §48. Bind verified protocol compatibility to the current session; omit version from ordinary packets. Reverify on establishment and reestablishment. Mismatch denies normal operation; retain interoperable bootstrap and minimal maintenance communication. No authorization follows from compatibility alone.
+
+## 50. Hybrid message dispatch (approved option C, 2026-12-30)
+
+Apply 66-I §49. Dispatch basic communication directly by Message Type and functional operations by Message Type plus Command ID. Preserve common validation and safety gates for all applicable paths; unknown or unsupported operations must not execute. Concrete identifiers and widths remain open.
