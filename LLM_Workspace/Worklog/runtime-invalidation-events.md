@@ -246,7 +246,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-29: approved option B session-bound protocol version verification; no ordinary per-packet version, exact match required for normal operation, interoperable bootstrap/minimal maintenance on mismatch. 66-I §48 and 66-J §49 updated. Version width and maintenance encoding remain open. No implementation or tests.
 
+- 2026-12-30: approved option C hybrid message and command organization: direct Message Type for basic communication, Message Type plus Command ID for functional operations. 66-I §49 and 66-J §50 updated. Exact taxonomy, identifiers and widths remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design message classes and command organization, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design concrete message taxonomy and identifier allocation, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
