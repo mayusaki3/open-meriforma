@@ -258,3 +258,7 @@ Verify exact protocol version compatibility at session establishment and reestab
 ## 49. Hybrid message type and command organization (approved option C, 2026-12-30)
 
 Identify basic communication directly by Message Type (discovery, session establishment/termination, heartbeat, STOP, common response). Identify functional operations by Message Type plus Command ID (state queries, configuration, motor control, sensors, firmware update and Forma-specific functions). These categories are illustrative; exact taxonomy, identifiers and widths remain open. Preserve mandatory type-specific fields, compatibility gates and local safety checks.
+
+## 50. Message Type identifier allocation (approved option A, 2026-12-31)
+
+Use an 8-bit Message Type (0x00–0xFF), allocating numeric ranges by purpose without fixed upper/lower bit semantics. Keep logical identifiers independent of transport priority. Functional operations continue to use Command ID. Finalize concrete ranges after inventorying required messages; capacity adequacy remains subject to review.
