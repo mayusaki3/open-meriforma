@@ -266,3 +266,7 @@ Apply 66-I §48. Bind verified protocol compatibility to the current session; om
 ## 50. Hybrid message dispatch (approved option C, 2026-12-30)
 
 Apply 66-I §49. Dispatch basic communication directly by Message Type and functional operations by Message Type plus Command ID. Preserve common validation and safety gates for all applicable paths; unknown or unsupported operations must not execute. Concrete identifiers and widths remain open.
+
+## 51. Message Type width and allocation (approved option A, 2026-12-31)
+
+Apply 66-I §50. Use an 8-bit Message Type with purpose-based numeric ranges, independent of transport priority. No fixed bit subdivision. Concrete ranges and Command ID width remain open.
