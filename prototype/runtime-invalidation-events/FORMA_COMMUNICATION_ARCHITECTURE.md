@@ -278,3 +278,7 @@ Apply 66-I §51. Dispatch functional commands using the Message Type and its loc
 ## 53. Fixed Command ID width (approved option A, 2027-01-01)
 
 Apply 66-I §52. Functional dispatch uses an 8-bit Message Type and an 8-bit type-local Command ID. Target identifiers and parameters are separate command-specific data. Common logical header is 24 bits, or 32 bits including Command ID, excluding other mandatory fields. Physical encoding remains open.
+
+## 54. Common functional commands and Forma extensions (approved option C, 2027-01-02)
+
+Apply 66-I §53. Reuse common functional command semantics across compatible Forma; allow device-specific extensions. Dispatch only supported commands under verified capabilities and applicable common safety gates. Extension namespace and capability encoding remain open.
