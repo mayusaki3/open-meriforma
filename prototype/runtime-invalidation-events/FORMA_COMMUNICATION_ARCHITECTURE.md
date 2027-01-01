@@ -286,3 +286,7 @@ Apply 66-I §53. Reuse common functional command semantics across compatible For
 ## 55. Forma-specific command dispatch context (approved option B, 2027-01-02)
 
 Apply 66-I §54. Resolve extension commands using the verified current Forma type and compatible command schema in addition to Message Type and Command ID. Keep common commands invariant. Reject unsupported commands and prohibit group extension dispatch unless target schema compatibility is verified. Concrete schema identification and version encoding remain open.
+
+## 56. Independent Command Profile context (approved option B, 2027-01-02)
+
+Apply 66-I §55. Resolve extension schema context from verified Command Profile ID and Profile Version independently of equipment identity and firmware version. Permit profile reuse across Forma types and omission for devices without extensions. Bind verified context to the current session; ordinary packets need no mandatory profile field. Preserve capability and group compatibility checks and applicable safety gates. Identifier encoding, compatibility rules and multiple-profile dispatch remain open.
