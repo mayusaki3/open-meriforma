@@ -282,3 +282,7 @@ Apply 66-I §52. Functional dispatch uses an 8-bit Message Type and an 8-bit typ
 ## 54. Common functional commands and Forma extensions (approved option C, 2027-01-02)
 
 Apply 66-I §53. Reuse common functional command semantics across compatible Forma; allow device-specific extensions. Dispatch only supported commands under verified capabilities and applicable common safety gates. Extension namespace and capability encoding remain open.
+
+## 55. Forma-specific command dispatch context (approved option B, 2027-01-02)
+
+Apply 66-I §54. Resolve extension commands using the verified current Forma type and compatible command schema in addition to Message Type and Command ID. Keep common commands invariant. Reject unsupported commands and prohibit group extension dispatch unless target schema compatibility is verified. Concrete schema identification and version encoding remain open.
