@@ -266,3 +266,7 @@ Use an 8-bit Message Type (0x00–0xFF), allocating numeric ranges by purpose wi
 ## 51. Command ID namespace (approved option B, 2027-01-01)
 
 Allocate Command IDs independently within each functional Message Type. Identify commands by the pair of Message Type and Command ID; reuse numeric Command IDs across different types. Basic communication does not require Command ID. Preserve mandatory validation and safety gates. Concrete command inventory, identifiers and widths remain open.
+
+## 52. Fixed 8-bit Command ID (approved option A, 2027-01-01)
+
+Use a fixed 8-bit Command ID (0x00–0xFF) within each functional Message Type. Keep target channel, Local Device ID, configuration item and operation parameters separate as command-specific data. Basic communication omits Command ID. Confirm capacity against the concrete command inventory before finalizing allocations. Physical encoding remains transport-specific.
