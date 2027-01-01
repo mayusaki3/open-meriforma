@@ -270,3 +270,7 @@ Apply 66-I §49. Dispatch basic communication directly by Message Type and funct
 ## 51. Message Type width and allocation (approved option A, 2026-12-31)
 
 Apply 66-I §50. Use an 8-bit Message Type with purpose-based numeric ranges, independent of transport priority. No fixed bit subdivision. Concrete ranges and Command ID width remain open.
+
+## 52. Type-local command namespaces (approved option B, 2027-01-01)
+
+Apply 66-I §51. Dispatch functional commands using the Message Type and its local Command ID namespace. Do not require globally unique Command IDs. Reject unknown or unsupported pairs without bypassing common validation or safety gates. Width and concrete allocations remain open.
