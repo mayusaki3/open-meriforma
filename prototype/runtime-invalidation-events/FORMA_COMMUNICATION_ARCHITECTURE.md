@@ -274,3 +274,7 @@ Apply 66-I §50. Use an 8-bit Message Type with purpose-based numeric ranges, in
 ## 52. Type-local command namespaces (approved option B, 2027-01-01)
 
 Apply 66-I §51. Dispatch functional commands using the Message Type and its local Command ID namespace. Do not require globally unique Command IDs. Reject unknown or unsupported pairs without bypassing common validation or safety gates. Width and concrete allocations remain open.
+
+## 53. Fixed Command ID width (approved option A, 2027-01-01)
+
+Apply 66-I §52. Functional dispatch uses an 8-bit Message Type and an 8-bit type-local Command ID. Target identifiers and parameters are separate command-specific data. Common logical header is 24 bits, or 32 bits including Command ID, excluding other mandatory fields. Physical encoding remains open.
