@@ -274,3 +274,7 @@ Use a fixed 8-bit Command ID (0x00–0xFF) within each functional Message Type. 
 ## 53. Common and Forma-specific functional commands (approved option C, 2027-01-02)
 
 Define common functional commands in MeriForma and permit Forma-specific extensions. Common functional commands are implemented according to supported capabilities, not universally mandatory; mandatory basic communication requirements remain unchanged. Apply existing session, authorization, safety and ordering requirements to all applicable commands. Extension identification, allocation and capability representation remain open.
+
+## 54. Forma-specific command namespaces (approved option B, 2027-01-02)
+
+Define independent extension command namespaces per Forma type. Permit numeric reuse across types without overriding common commands. Main identifies the applicable compatible command schema from verified device information and capabilities after session establishment; no mandatory per-packet manufacturer identifier. Main must not send unknown commands and Forma must reject unsupported commands. Group extension commands require verified compatible semantics and data formats across targets. Existing safety and authorization requirements apply. Type/schema identification and version representation remain open.
