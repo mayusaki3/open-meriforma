@@ -250,7 +250,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2026-12-31: approved option A 8-bit Message Type with purpose-based numeric ranges, no fixed bit subdivision, independent transport priority. 66-I §50 and 66-J §51 updated. Concrete ranges remain open pending message inventory. No implementation or tests.
 
+- 2027-01-01: approved option B type-local command namespaces; identify functional operations by Message Type plus Command ID. 66-I §51 and 66-J §52 updated. Concrete inventory, allocations and Command ID width remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: inventory required messages and finalize Message Type ranges and Command ID organization, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: inventory required messages and commands, finalize Message Type ranges and Command ID width, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
