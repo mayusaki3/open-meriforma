@@ -278,3 +278,7 @@ Define common functional commands in MeriForma and permit Forma-specific extensi
 ## 54. Forma-specific command namespaces (approved option B, 2027-01-02)
 
 Define independent extension command namespaces per Forma type. Permit numeric reuse across types without overriding common commands. Main identifies the applicable compatible command schema from verified device information and capabilities after session establishment; no mandatory per-packet manufacturer identifier. Main must not send unknown commands and Forma must reject unsupported commands. Group extension commands require verified compatible semantics and data formats across targets. Existing safety and authorization requirements apply. Type/schema identification and version representation remain open.
+
+## 55. Independent Command Profile identification (approved option B, 2027-01-02)
+
+Identify Forma-specific command schemas by independent Command Profile ID and Profile Version, separate from Unit ID and Firmware Version. Different Forma types may implement the same profile. Verify profile information during device information acquisition after session establishment; no mandatory profile field in ordinary packets. Forma without extensions may omit profile information. Use verified profile compatibility for group extension commands while preserving capability, authorization and safety requirements. Identifier format, version compatibility rules and multiple-profile support remain open.
