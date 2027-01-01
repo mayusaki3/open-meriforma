@@ -270,3 +270,7 @@ Allocate Command IDs independently within each functional Message Type. Identify
 ## 52. Fixed 8-bit Command ID (approved option A, 2027-01-01)
 
 Use a fixed 8-bit Command ID (0x00–0xFF) within each functional Message Type. Keep target channel, Local Device ID, configuration item and operation parameters separate as command-specific data. Basic communication omits Command ID. Confirm capacity against the concrete command inventory before finalizing allocations. Physical encoding remains transport-specific.
+
+## 53. Common and Forma-specific functional commands (approved option C, 2027-01-02)
+
+Define common functional commands in MeriForma and permit Forma-specific extensions. Common functional commands are implemented according to supported capabilities, not universally mandatory; mandatory basic communication requirements remain unchanged. Apply existing session, authorization, safety and ordering requirements to all applicable commands. Extension identification, allocation and capability representation remain open.
