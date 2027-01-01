@@ -262,3 +262,7 @@ Identify basic communication directly by Message Type (discovery, session establ
 ## 50. Message Type identifier allocation (approved option A, 2026-12-31)
 
 Use an 8-bit Message Type (0x00–0xFF), allocating numeric ranges by purpose without fixed upper/lower bit semantics. Keep logical identifiers independent of transport priority. Functional operations continue to use Command ID. Finalize concrete ranges after inventorying required messages; capacity adequacy remains subject to review.
+
+## 51. Command ID namespace (approved option B, 2027-01-01)
+
+Allocate Command IDs independently within each functional Message Type. Identify commands by the pair of Message Type and Command ID; reuse numeric Command IDs across different types. Basic communication does not require Command ID. Preserve mandatory validation and safety gates. Concrete command inventory, identifiers and widths remain open.
