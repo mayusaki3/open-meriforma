@@ -258,7 +258,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2027-01-02: approved option B Forma-specific command namespaces per Forma type; verified schema context after session establishment, no mandatory manufacturer field, no common command override, group extension compatibility required. 66-I §54 and 66-J §55 updated. Type/schema identification and version representation remain open. No implementation or tests.
 
+- 2027-01-02: approved option B independent Command Profile ID and Profile Version; verified after session establishment, reusable across Forma types, optional for devices without extensions, no mandatory ordinary packet field. 66-I §55 and 66-J §56 updated. Identifier format, compatibility rules and multiple-profile support remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design Forma type/schema identification and version compatibility, inventory required messages and commands, review capacity and finalize identifier ranges, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design Command Profile multiplicity, identifier format and version compatibility, inventory required messages and commands, review capacity and finalize identifier ranges, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
