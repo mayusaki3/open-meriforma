@@ -298,3 +298,7 @@ Apply 66-I §56. Resolve extension dispatch through the verified session-bound M
 ## 58. Centralized dynamic profile mapping (approved option A, 2027-01-02)
 
 Apply 66-I §57. Main Controller owns the system-wide extension Message Type mapping and distributes applicable mappings to Forma. Compatible profiles share a numeric mapping; verify applicable mappings before extension dispatch. No extra ordinary packet field. Allocation range, lifecycle and version compatibility remain open.
+
+## 59. Configuration-bound profile mapping lifecycle (approved option C, 2027-01-02)
+
+Apply 66-I §58. Main retains mappings independently of connected device count while required by configuration. Reuse verified mappings on reconnection or replacement. Hold obsolete mappings unavailable for reuse until affected old requests and authorizations are invalidated and safe ordering boundary evidence is established. Mappings are volatile. Reuse existing lifecycle mechanisms where applicable; no independent persistent history or generation identifier. Concrete release procedure remains open.
