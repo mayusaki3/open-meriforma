@@ -310,3 +310,7 @@ Compare development-generated hashes of standardized profile definitions. Identi
 ## 62. Explicit profile version compatibility (approved option C, 2027-01-02)
 
 Use exact UUID, version and definition hash matching as the baseline. Permit cross-version interoperability only within explicitly verified compatibility definitions. Legitimate noncompatible versions may coexist with separate Message Type allocations. Do not infer compatibility from version ordering or major version equality. Preserve first-valid-registration-wins for identical UUID/version with conflicting hashes; withhold unverified later profiles. Cross-version identity evidence and compatibility definition format remain open.
+
+## 63. Central profile definition management with optional Forma retrieval (approved option C, 2027-01-02)
+
+Main Controller centrally manages profile definitions and compatibility information. Forma provides UUID, version and definition hash; storage and transfer of complete definitions by Forma are optional. Allow external registration or retrieval from supporting Forma for unknown profiles. Verify acquired definitions against reported hashes; prohibit automatic overwrite of registered definitions and use of unverified extension commands. Retrieval alone does not establish legitimate cross-version identity or compatibility. Definition format, hash algorithm and compatibility evidence remain open.
