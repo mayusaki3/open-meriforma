@@ -302,3 +302,7 @@ Apply 66-I §57. Main Controller owns the system-wide extension Message Type map
 ## 59. Configuration-bound profile mapping lifecycle (approved option C, 2027-01-02)
 
 Apply 66-I §58. Main retains mappings independently of connected device count while required by configuration. Reuse verified mappings on reconnection or replacement. Hold obsolete mappings unavailable for reuse until affected old requests and authorizations are invalidated and safe ordering boundary evidence is established. Mappings are volatile. Reuse existing lifecycle mechanisms where applicable; no independent persistent history or generation identifier. Concrete release procedure remains open.
+
+## 60. Profile mapping release evidence (approved option C, 2027-01-02)
+
+Apply 66-I §59. Main verifies applied mapping removal or safe session termination for every affected Forma, invalidates affected requests and authorizations, and verifies the ordering boundary before reuse. Keep unresolved mappings unavailable; timeout alone cannot release them. Preserve unrelated functions subject to existing safety rules. Reuse existing lifecycle and reconciliation mechanisms where applicable. Transport-specific evidence remains subject to SB-007 verification.
