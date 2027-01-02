@@ -318,3 +318,7 @@ Main Controller centrally manages profile definitions and compatibility informat
 ## 64. Registered cross-version profile identity (approved option A, 2027-01-02)
 
 Determine legitimate cross-version profile identity from version relationships registered in Main Controller's profile definitions. Withhold unverified versions until their identity is confirmed and registered. Preserve first-valid-registration-wins for UUID conflicts. Distinguish profile identity from command compatibility. Do not mandate additional developer identifiers, historical hash chains, signatures or certificate management. Registered relationships are not automatic proof of developer authenticity.
+
+## 65. Profile-wide and command-level compatibility (approved option C, 2027-01-02)
+
+Support both profile-wide compatibility declarations and individual command compatibility declarations. Normalize profile-wide declarations to command-level checks. Treat unverified command compatibility as incompatible. Group dispatch requires verified compatibility and capabilities for every target Forma. Shared Message Type mappings must preserve unambiguous command interpretation. Existing authorization, safety and session requirements remain applicable. Concrete declaration syntax remains open.
