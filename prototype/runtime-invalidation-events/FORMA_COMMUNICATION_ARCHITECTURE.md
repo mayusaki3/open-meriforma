@@ -322,3 +322,7 @@ Apply 66-I §62. Share mappings only within verified compatible command semantic
 ## 64. Central profile definition repository (approved option C, 2027-01-02)
 
 Apply 66-I §63. Main maintains profile definitions and compatibility information, accepting external registration or optional definition retrieval from Forma. Verify acquired definition hashes before use; preserve existing registrations and collision handling. Lightweight Forma need only provide profile identity metadata, not complete definitions. Reject unverified extension dispatch. Definition format, hash algorithm and cross-version evidence remain open.
+
+## 65. Main-managed version relationship verification (approved option A, 2027-01-02)
+
+Apply 66-I §64. Main checks registered version relationships separately from command compatibility before enabling later versions. Hold unverified versions unavailable, preserve existing registrations on conflict, and permit registration after identity confirmation. No mandatory developer identifier, historical hash chain, signature or certificate mechanism. Definition representation remains open.
