@@ -306,3 +306,7 @@ Apply 66-I §58. Main retains mappings independently of connected device count w
 ## 60. Profile mapping release evidence (approved option C, 2027-01-02)
 
 Apply 66-I §59. Main verifies applied mapping removal or safe session termination for every affected Forma, invalidates affected requests and authorizations, and verifies the ordering boundary before reuse. Keep unresolved mappings unavailable; timeout alone cannot release them. Preserve unrelated functions subject to existing safety rules. Reuse existing lifecycle and reconciliation mechanisms where applicable. Transport-specific evidence remains subject to SB-007 verification.
+
+## 61. UUID profile registration and conflict isolation (approved option B, 2027-01-02)
+
+Apply 66-I §60. Main manages UUID-based profile registration, permits verified legitimate sharing, preserves the first valid registration and rejects conflicting subsequent registrations. Do not overwrite existing mappings or dispatch unverified extensions. UUIDs are fixed 128-bit development-provisioned identifiers, not ordinary packet fields or authentication. Concrete schema comparison evidence and version compatibility remain open.
