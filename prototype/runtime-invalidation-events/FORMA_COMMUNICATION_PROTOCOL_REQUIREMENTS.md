@@ -290,3 +290,7 @@ Allow multiple Command Profiles per Forma. Associate verified profiles with exte
 ## 57. System-wide dynamic Command Profile mapping (approved option A, 2027-01-02)
 
 Main Controller dynamically allocates extension Message Types system-wide. Reuse the same mapping for compatible Command Profiles across Forma, including newly connected devices after compatibility verification. Preserve common Message Type meanings and group compatibility and safety requirements. Allocation range, release/reuse conditions and profile version compatibility remain open.
+
+## 58. Command Profile mapping lifecycle (approved option C, 2027-01-02)
+
+Retain extension Message Type mappings while required by system configuration, including temporary disconnection and zero connected supporting Forma. Reuse existing mappings after compatibility verification. When a profile is no longer required by configuration, release its mapping only after safe release verification, invalidation of affected old requests and authorizations, and establishment of the communication ordering boundary. Keep mappings volatile and discard on power-off. Do not introduce independent persistent history or generation identifiers. Concrete release evidence and allocation ranges remain open.
