@@ -294,3 +294,7 @@ Apply 66-I §55. Resolve extension schema context from verified Command Profile 
 ## 57. Multiple-profile dispatch through Message Type mapping (approved option C, 2027-01-02)
 
 Apply 66-I §56. Resolve extension dispatch through the verified session-bound Message Type to Command Profile mapping and type-local Command ID. Support multiple profiles without mandatory extra ordinary-packet fields. Reject ambiguous or unsupported mappings; group dispatch requires verified consistent mappings and compatible schemas. Allocation and lifecycle details remain open.
+
+## 58. Centralized dynamic profile mapping (approved option A, 2027-01-02)
+
+Apply 66-I §57. Main Controller owns the system-wide extension Message Type mapping and distributes applicable mappings to Forma. Compatible profiles share a numeric mapping; verify applicable mappings before extension dispatch. No extra ordinary packet field. Allocation range, lifecycle and version compatibility remain open.
