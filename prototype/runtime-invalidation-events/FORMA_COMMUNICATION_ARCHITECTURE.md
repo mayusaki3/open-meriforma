@@ -330,3 +330,7 @@ Apply 66-I §64. Main checks registered version relationships separately from co
 ## 66. Unified command-level compatibility evaluation (approved option C, 2027-01-02)
 
 Apply 66-I §65. Main evaluates compatibility per command, expanding profile-wide declarations into the same evaluation model. Deny unverified cross-version commands and group dispatch unless all targets support the verified compatible command. Share Message Type mappings only where interpretation remains unambiguous. Preserve existing safety and authorization gates. Declaration syntax remains open.
+
+## 67. Independent compatibility metadata and definition hash (approved option C, 2027-01-02)
+
+Apply 66-I §66. Compute definition hashes over identity and normative command definitions only. Main manages verified compatibility metadata separately from the hashed definition; compatibility-only or descriptive metadata changes do not require firmware hash updates. Preserve collision handling, verified dispatch and safety gates. Canonical representation and hash algorithm remain open.
