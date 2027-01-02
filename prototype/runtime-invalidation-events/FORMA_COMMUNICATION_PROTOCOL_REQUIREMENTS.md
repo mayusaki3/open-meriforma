@@ -286,3 +286,7 @@ Identify Forma-specific command schemas by independent Command Profile ID and Pr
 ## 56. Multiple Command Profiles mapped to Message Types (approved option C, 2027-01-02)
 
 Allow multiple Command Profiles per Forma. Associate verified profiles with extension Message Types after session establishment, without adding a mandatory profile selector to ordinary packets. Preserve common Message Type meanings. Group extension communication requires compatible profile semantics, formats and consistent Message Type mappings across targets. Mapping allocation, lifecycle and capacity remain open.
+
+## 57. System-wide dynamic Command Profile mapping (approved option A, 2027-01-02)
+
+Main Controller dynamically allocates extension Message Types system-wide. Reuse the same mapping for compatible Command Profiles across Forma, including newly connected devices after compatibility verification. Preserve common Message Type meanings and group compatibility and safety requirements. Allocation range, release/reuse conditions and profile version compatibility remain open.
