@@ -322,3 +322,7 @@ Determine legitimate cross-version profile identity from version relationships r
 ## 65. Profile-wide and command-level compatibility (approved option C, 2027-01-02)
 
 Support both profile-wide compatibility declarations and individual command compatibility declarations. Normalize profile-wide declarations to command-level checks. Treat unverified command compatibility as incompatible. Group dispatch requires verified compatibility and capabilities for every target Forma. Shared Message Type mappings must preserve unambiguous command interpretation. Existing authorization, safety and session requirements remain applicable. Concrete declaration syntax remains open.
+
+## 66. Profile definition hash scope (approved option C, 2027-01-02)
+
+Include UUID, Profile Version and normative command definitions (Command ID, request and response formats, behavior and applicability conditions) in the definition hash. Exclude version relationships, compatibility declarations and nonnormative metadata such as display names, supplementary descriptions, developer information and reference URLs. Manage compatibility independently in Main using verified registered information, without requiring Forma firmware updates solely for compatibility metadata changes. Distinguish normative behavior from explanatory text. Preserve existing safety and authorization requirements. Canonical representation and hash algorithm remain open.
