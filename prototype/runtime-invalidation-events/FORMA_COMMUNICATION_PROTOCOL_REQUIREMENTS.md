@@ -282,3 +282,7 @@ Define independent extension command namespaces per Forma type. Permit numeric r
 ## 55. Independent Command Profile identification (approved option B, 2027-01-02)
 
 Identify Forma-specific command schemas by independent Command Profile ID and Profile Version, separate from Unit ID and Firmware Version. Different Forma types may implement the same profile. Verify profile information during device information acquisition after session establishment; no mandatory profile field in ordinary packets. Forma without extensions may omit profile information. Use verified profile compatibility for group extension commands while preserving capability, authorization and safety requirements. Identifier format, version compatibility rules and multiple-profile support remain open.
+
+## 56. Multiple Command Profiles mapped to Message Types (approved option C, 2027-01-02)
+
+Allow multiple Command Profiles per Forma. Associate verified profiles with extension Message Types after session establishment, without adding a mandatory profile selector to ordinary packets. Preserve common Message Type meanings. Group extension communication requires compatible profile semantics, formats and consistent Message Type mappings across targets. Mapping allocation, lifecycle and capacity remain open.
