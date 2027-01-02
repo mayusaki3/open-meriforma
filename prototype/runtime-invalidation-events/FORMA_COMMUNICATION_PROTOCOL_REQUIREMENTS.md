@@ -298,3 +298,7 @@ Retain extension Message Type mappings while required by system configuration, i
 ## 59. Safe profile mapping release (approved option C, 2027-01-02)
 
 Require each affected Forma to confirm application of the mapping removal or have verified safe session termination. Invalidate affected old requests and authorizations and establish the communication ordering boundary before release/reuse. Timeout alone is insufficient; retain pending release when evidence is missing. Preserve unrelated profiles and common functions unless existing safety dependencies require restrictions. Reuse group/session lifecycle mechanisms where applicable.
+
+## 60. UUID profile identity and collision handling (approved option B, 2027-01-02)
+
+Use 128-bit UUIDs for Command Profile IDs, provisioned during development without mandatory runtime UUID generation. Detect conflicting reuse of a UUID by distinct command schemas; legitimate sharing of the same profile is not a collision. Apply first-valid-registration-wins: preserve the existing registered profile and reject conflicting later registration without overwriting the existing mapping. Do not enable a later profile when identity or compatibility cannot be verified. UUID is not authentication or proof of schema compatibility. Concrete collision detection evidence, version rules and encoding remain open.
