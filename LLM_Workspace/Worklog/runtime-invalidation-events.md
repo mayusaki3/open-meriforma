@@ -264,7 +264,9 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2027-01-02: approved option A system-wide dynamic Command Profile mapping owned by Main Controller; compatible profiles share extension Message Type allocations. 66-I §57 and 66-J §58 updated. Range, release/reuse and version compatibility remain open. No implementation or tests.
 
+- 2027-01-02: approved option C configuration-bound profile mapping lifecycle; retain while required even with zero connected Forma, release only after invalidation and safe ordering boundary, volatile mappings, no independent persistent history or generation identifier. 66-I §58 and 66-J §59 updated. Concrete release evidence remains open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
-2. Resume protocol design: design Command Profile mapping lifecycle and release/reuse conditions, identifier format and version compatibility, inventory required messages and commands, review capacity and finalize identifier ranges, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
+2. Resume protocol design: design concrete Command Profile mapping release/reuse evidence, identifier format and version compatibility, inventory required messages and commands, review capacity and finalize identifier ranges, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
 3. Keep hardware/security validation separate from synthetic results and prepare HLDocS specification/testspec after design approval.
