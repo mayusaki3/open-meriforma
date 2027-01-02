@@ -310,3 +310,7 @@ Apply 66-I §59. Main verifies applied mapping removal or safe session terminati
 ## 61. UUID profile registration and conflict isolation (approved option B, 2027-01-02)
 
 Apply 66-I §60. Main manages UUID-based profile registration, permits verified legitimate sharing, preserves the first valid registration and rejects conflicting subsequent registrations. Do not overwrite existing mappings or dispatch unverified extensions. UUIDs are fixed 128-bit development-provisioned identifiers, not ordinary packet fields or authentication. Concrete schema comparison evidence and version compatibility remain open.
+
+## 62. Profile definition hash comparison (approved option B, 2027-01-02)
+
+Apply 66-I §61. Main compares registered and reported definition hashes for identical UUID and version, preserves the first valid registration on conflict, disables conflicting later profile dispatch, and records and reports the conflict. Forma may provide a precomputed development-time hash. No mandatory runtime hashing or ordinary packet hash field. Hash encoding, canonicalization and cross-version compatibility remain open.
