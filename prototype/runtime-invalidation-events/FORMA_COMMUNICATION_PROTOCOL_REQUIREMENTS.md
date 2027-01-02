@@ -306,3 +306,7 @@ Use 128-bit UUIDs for Command Profile IDs, provisioned during development withou
 ## 61. Profile definition hash collision detection (approved option B, 2027-01-02)
 
 Compare development-generated hashes of standardized profile definitions. Identical UUID and Profile Version with differing definition hashes constitute a registration conflict. Preserve first valid registration, reject conflicting later profiles, record and notify the conflict for human correction. Store the hash in firmware or equivalent; runtime hash computation is not mandatory. Obtain hashes during post-establishment profile verification, not ordinary packets. A definition hash does not prove firmware implementation correctness. Hash algorithm, canonical definition format and cross-version compatibility remain open.
+
+## 62. Explicit profile version compatibility (approved option C, 2027-01-02)
+
+Use exact UUID, version and definition hash matching as the baseline. Permit cross-version interoperability only within explicitly verified compatibility definitions. Legitimate noncompatible versions may coexist with separate Message Type allocations. Do not infer compatibility from version ordering or major version equality. Preserve first-valid-registration-wins for identical UUID/version with conflicting hashes; withhold unverified later profiles. Cross-version identity evidence and compatibility definition format remain open.
