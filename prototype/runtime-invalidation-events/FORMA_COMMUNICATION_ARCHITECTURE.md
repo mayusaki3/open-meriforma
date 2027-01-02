@@ -326,3 +326,7 @@ Apply 66-I §63. Main maintains profile definitions and compatibility informatio
 ## 65. Main-managed version relationship verification (approved option A, 2027-01-02)
 
 Apply 66-I §64. Main checks registered version relationships separately from command compatibility before enabling later versions. Hold unverified versions unavailable, preserve existing registrations on conflict, and permit registration after identity confirmation. No mandatory developer identifier, historical hash chain, signature or certificate mechanism. Definition representation remains open.
+
+## 66. Unified command-level compatibility evaluation (approved option C, 2027-01-02)
+
+Apply 66-I §65. Main evaluates compatibility per command, expanding profile-wide declarations into the same evaluation model. Deny unverified cross-version commands and group dispatch unless all targets support the verified compatible command. Share Message Type mappings only where interpretation remains unambiguous. Preserve existing safety and authorization gates. Declaration syntax remains open.
