@@ -318,3 +318,7 @@ Apply 66-I §61. Main compares registered and reported definition hashes for ide
 ## 63. Explicit cross-version profile dispatch (approved option C, 2027-01-02)
 
 Apply 66-I §62. Share mappings only within verified compatible command semantics and data formats; restrict dispatch to the verified compatible subset. Allocate separate mappings for verified legitimate incompatible versions. Preserve existing mappings on conflicting registration and reject unverified dispatch. Cross-version identity evidence and compatibility representation remain open.
+
+## 64. Central profile definition repository (approved option C, 2027-01-02)
+
+Apply 66-I §63. Main maintains profile definitions and compatibility information, accepting external registration or optional definition retrieval from Forma. Verify acquired definition hashes before use; preserve existing registrations and collision handling. Lightweight Forma need only provide profile identity metadata, not complete definitions. Reject unverified extension dispatch. Definition format, hash algorithm and cross-version evidence remain open.
