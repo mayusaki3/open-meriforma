@@ -294,3 +294,7 @@ Main Controller dynamically allocates extension Message Types system-wide. Reuse
 ## 58. Command Profile mapping lifecycle (approved option C, 2027-01-02)
 
 Retain extension Message Type mappings while required by system configuration, including temporary disconnection and zero connected supporting Forma. Reuse existing mappings after compatibility verification. When a profile is no longer required by configuration, release its mapping only after safe release verification, invalidation of affected old requests and authorizations, and establishment of the communication ordering boundary. Keep mappings volatile and discard on power-off. Do not introduce independent persistent history or generation identifiers. Concrete release evidence and allocation ranges remain open.
+
+## 59. Safe profile mapping release (approved option C, 2027-01-02)
+
+Require each affected Forma to confirm application of the mapping removal or have verified safe session termination. Invalidate affected old requests and authorizations and establish the communication ordering boundary before release/reuse. Timeout alone is insufficient; retain pending release when evidence is missing. Preserve unrelated profiles and common functions unless existing safety dependencies require restrictions. Reuse group/session lifecycle mechanisms where applicable.
