@@ -290,3 +290,7 @@ Apply 66-I §54. Resolve extension commands using the verified current Forma typ
 ## 56. Independent Command Profile context (approved option B, 2027-01-02)
 
 Apply 66-I §55. Resolve extension schema context from verified Command Profile ID and Profile Version independently of equipment identity and firmware version. Permit profile reuse across Forma types and omission for devices without extensions. Bind verified context to the current session; ordinary packets need no mandatory profile field. Preserve capability and group compatibility checks and applicable safety gates. Identifier encoding, compatibility rules and multiple-profile dispatch remain open.
+
+## 57. Multiple-profile dispatch through Message Type mapping (approved option C, 2027-01-02)
+
+Apply 66-I §56. Resolve extension dispatch through the verified session-bound Message Type to Command Profile mapping and type-local Command ID. Support multiple profiles without mandatory extra ordinary-packet fields. Reject ambiguous or unsupported mappings; group dispatch requires verified consistent mappings and compatible schemas. Allocation and lifecycle details remain open.
