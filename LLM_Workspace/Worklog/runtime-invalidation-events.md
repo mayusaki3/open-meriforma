@@ -280,6 +280,8 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2027-01-02: approved option C profile-wide and command-level compatibility; normalize to command-level evaluation, deny unverified compatibility, verify all group target capabilities and compatibility, preserve unambiguous shared mappings and existing safety gates. 66-I §65 and 66-J §66 updated. Declaration syntax remains open. No implementation or tests.
 
+- 2027-01-02: approved option C profile definition hash scope; include UUID, version and normative command definitions, exclude compatibility relationships and nonnormative metadata. Main manages verified compatibility independently; no firmware update solely for compatibility metadata changes. 66-I §66 and 66-J §67 updated. Canonical representation and hash algorithm remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
 2. Resume protocol design: design Command Profile declaration format, hash algorithm, canonical definition and encoding, inventory required messages and commands, review capacity and finalize identifier ranges, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
