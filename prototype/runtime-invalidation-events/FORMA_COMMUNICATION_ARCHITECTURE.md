@@ -314,3 +314,7 @@ Apply 66-I §60. Main manages UUID-based profile registration, permits verified 
 ## 62. Profile definition hash comparison (approved option B, 2027-01-02)
 
 Apply 66-I §61. Main compares registered and reported definition hashes for identical UUID and version, preserves the first valid registration on conflict, disables conflicting later profile dispatch, and records and reports the conflict. Forma may provide a precomputed development-time hash. No mandatory runtime hashing or ordinary packet hash field. Hash encoding, canonicalization and cross-version compatibility remain open.
+
+## 63. Explicit cross-version profile dispatch (approved option C, 2027-01-02)
+
+Apply 66-I §62. Share mappings only within verified compatible command semantics and data formats; restrict dispatch to the verified compatible subset. Allocate separate mappings for verified legitimate incompatible versions. Preserve existing mappings on conflicting registration and reject unverified dispatch. Cross-version identity evidence and compatibility representation remain open.
