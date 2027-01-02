@@ -274,6 +274,8 @@ Status: active technical validation; this Worklog is the authoritative work-stat
 
 - 2027-01-02: approved option C explicit profile version compatibility; exact UUID/version/hash baseline, verified cross-version compatibility only, legitimate incompatible versions may use separate mappings, no inference from major version, preserve first-registration collision handling. 66-I §62 and 66-J §63 updated. Cross-version identity evidence and compatibility representation remain open. No implementation or tests.
 
+- 2027-01-02: approved option C central profile definition management with optional Forma retrieval; external registration or retrieval, hash verification, no automatic overwrite or unverified extension dispatch. Lightweight Forma need only identity metadata. 66-I §63 and 66-J §64 updated. Cross-version evidence, definition format and hash algorithm remain open. No implementation or tests.
+
 ## Next action
 1. Read latest develop design notes and VALIDATION.md; preserve existing regression evidence.
 2. Resume protocol design: design Command Profile cross-version identity evidence and compatibility representation, hash algorithm, canonical definition and encoding, inventory required messages and commands, review capacity and finalize identifier ranges, then wire/resource/timing details including membership bitmap encoding; retain release/reuse and duplicate detection as mandatory transport verification gates. Verify transport-specific boundary evidence under SB-007. Finalize formal numbered tests after design approval; replacement validation required before retirement.
