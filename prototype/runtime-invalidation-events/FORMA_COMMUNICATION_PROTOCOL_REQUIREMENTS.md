@@ -314,3 +314,7 @@ Use exact UUID, version and definition hash matching as the baseline. Permit cro
 ## 63. Central profile definition management with optional Forma retrieval (approved option C, 2027-01-02)
 
 Main Controller centrally manages profile definitions and compatibility information. Forma provides UUID, version and definition hash; storage and transfer of complete definitions by Forma are optional. Allow external registration or retrieval from supporting Forma for unknown profiles. Verify acquired definitions against reported hashes; prohibit automatic overwrite of registered definitions and use of unverified extension commands. Retrieval alone does not establish legitimate cross-version identity or compatibility. Definition format, hash algorithm and compatibility evidence remain open.
+
+## 64. Registered cross-version profile identity (approved option A, 2027-01-02)
+
+Determine legitimate cross-version profile identity from version relationships registered in Main Controller's profile definitions. Withhold unverified versions until their identity is confirmed and registered. Preserve first-valid-registration-wins for UUID conflicts. Distinguish profile identity from command compatibility. Do not mandate additional developer identifiers, historical hash chains, signatures or certificate management. Registered relationships are not automatic proof of developer authenticity.
